@@ -266,7 +266,7 @@ export const ABOUT = {
     name: 'Ganesh Kumar Malthurkar',
     role: 'Founder & Director',
     linkedin: 'https://www.linkedin.com/in/ganeshmalthurkar/',
-    photo: '', // e.g. '/media/founder.jpg'
+    photo: '/media/founder.webp',
     credentials: [
       ['Research', 'PhD Scholar in Art & Design Education at IIT Hyderabad'],
       ['Industry', 'Enterprise UX Specialist with 20+ years of global experience (Honeywell, Carrier, Infosys, Boeing, Nike)'],
