@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Accent, Button } from '../../redesign/ui';
 import { QUIZ_ART } from '../art';
+import PhotoViewer from '../PhotoViewer';
 import { PROGRAMS, MODULES, QUIZ, QUIZ_INTRO, OTHER_QUIZZES } from '../content';
 
 const TABS = [
@@ -20,7 +21,14 @@ const PHOTOS = [
   ['4', 900, 600, 'Participants arranging coloured notes on a large sheet while others look on'],
 ];
 
+const SLIDES = PHOTOS.map(([name, , , alt]) => ({
+  src: `/media/programs/full-${name}.webp`,
+  thumb: `/media/programs/workshop-${name}.webp`,
+  alt,
+}));
+
 export default function Programs() {
+  const [photo, setPhoto] = useState(null);
   const [tab, setTab] = useState('all');
   const programs = PROGRAMS.filter((p) => tab === 'all' || p.group === tab);
   const Preview = QUIZ_ART.canteen;
@@ -34,19 +42,27 @@ export default function Programs() {
             <p className="rd-lede rd-lede--lg">Practical, studio-tested training and interactive assessments designed to equip students, educators, and corporate teams with applied innovation skills.</p>
           </div>
           <ul className="v2-prints" aria-label="Photos from our workshops">
-            {PHOTOS.map(([name, width, height, alt]) => (
-              <li key={name}><img src={`/media/programs/workshop-${name}.webp`} width={width} height={height} alt={alt} /></li>
+            {PHOTOS.map(([name, width, height, alt], i) => (
+              <li key={name}>
+                <button type="button" aria-haspopup="dialog" aria-label={`Enlarge photo ${i + 1} of ${PHOTOS.length}: ${alt}`} onClick={() => setPhoto(i)}>
+                  <img src={`/media/programs/workshop-${name}.webp`} width={width} height={height} alt="" />
+                  {i === 0 && <span className="v2-prints__hint" aria-hidden="true">View {PHOTOS.length} photos</span>}
+                </button>
+              </li>
             ))}
           </ul>
         </div>
-        <div className="rd-wrap">
-          <div className="v2-segments" role="group" aria-label="Show">
-            {TABS.map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={tab === v} onClick={() => setTab(v)}>{label}</button>
-            ))}
-          </div>
-        </div>
       </section>
+
+      <PhotoViewer photos={SLIDES} index={photo} onIndex={setPhoto} label="Workshop photos" />
+
+      <div className="rd-wrap v2-below">
+        <div className="v2-segments" role="group" aria-label="Show">
+          {TABS.map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={tab === v} onClick={() => setTab(v)}>{label}</button>
+          ))}
+        </div>
+      </div>
 
       {tab !== 'quizzes' && (
         <section className="rd-section rd-section--flush" aria-labelledby="flagship-title">

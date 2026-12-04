@@ -34,23 +34,24 @@ export default function Inspire() {
           </div>
           <DialogueSketch />
         </div>
-        <div className="rd-wrap">
-          <div className="v2-channels" role="group" aria-label="Choose what to watch">
-            {TABS.map(([v, label, note]) => {
-              const Art = SERIES_ART[v];
-              return (
-                <button key={v} type="button" className={`v2-channel v2-channel--${v} ${tab === v ? 'is-on' : ''}`} aria-pressed={tab === v} onClick={() => setTab(v)}>
-                  <Art />
-                  <span className="v2-channel__text">
-                    <span className="v2-channel__name">{label}</span>
-                    <span className="v2-channel__note">{note}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </section>
+
+      <div className="rd-wrap v2-below">
+        <div className="v2-channels" role="group" aria-label="Choose what to watch">
+          {TABS.map(([v, label, note]) => {
+            const Art = SERIES_ART[v];
+            return (
+              <button key={v} type="button" className={`v2-channel v2-channel--${v} ${tab === v ? 'is-on' : ''}`} aria-pressed={tab === v} onClick={() => setTab(v)}>
+                <Art />
+                <span className="v2-channel__text">
+                  <span className="v2-channel__name">{label}</span>
+                  <span className="v2-channel__note">{note}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {show('voices') && (
         <section className="v2-series" aria-labelledby="voices-title">

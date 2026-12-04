@@ -20,12 +20,13 @@ export default function Challenges() {
           </div>
           <ChallengeSketch />
         </div>
-        <nav className="rd-wrap v2-jump" aria-label="On this page">
-          <Link to="/challenges#active">Active Challenges</Link>
-          <Link to="/challenges#tracks">Circular Economy</Link>
-          <Link to="/challenges#tracks">Urban &amp; Civic Tech</Link>
-        </nav>
       </section>
+
+      <nav className="rd-wrap v2-jump" aria-label="On this page">
+        <Link to="/challenges#active">Active Challenges</Link>
+        <Link to="/challenges#tracks">Circular Economy</Link>
+        <Link to="/challenges#tracks">Urban &amp; Civic Tech</Link>
+      </nav>
 
       <section id="active" className="rd-section rd-section--flush" aria-labelledby="active-title">
         <div className="rd-wrap">

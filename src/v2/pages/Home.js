@@ -8,18 +8,22 @@ export default function Home() {
   return (
     <main id="main-content">
       <section className="v2-hero">
-        <div className="rd-wrap">
-          <h1 className="rd-h1 v2-hero__title">
-            {HOME.title[0]} <Accent>{HOME.title[1]}</Accent>
-          </h1>
-          <div className="v2-hero__row">
-            <p>{HOME.intro}</p>
-            <div className="rd-actions">
-              <Button to="/programs">Explore Programs &amp; Quizzes</Button>
-              <Button to="/collaborate" variant="outline">Collaborate</Button>
+        <div className="rd-wrap v2-hero__band">
+          <div>
+            <h1 className="rd-h1 v2-hero__title">
+              {HOME.title[0]} <Accent>{HOME.title[1]}</Accent>
+            </h1>
+            <div className="v2-hero__row">
+              <p>{HOME.intro}</p>
+              <div className="rd-actions">
+                <Button to="/programs">Explore Programs &amp; Quizzes</Button>
+                <Button to="/collaborate" variant="outline">Collaborate</Button>
+              </div>
             </div>
           </div>
+        </div>
 
+        <div className="rd-wrap">
           <figure className="v2-hero__figure">
             <img src="/media/hero.webp" width="2000" height="853" alt="Participants seated in groups while a facilitator with a microphone addresses the room" />
             <figcaption>“Empowering Art Education: Voices from the Ground” — a workshop in Hyderabad.</figcaption>
