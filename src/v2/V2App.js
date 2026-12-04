@@ -18,7 +18,7 @@ const FONT_HREF =
 
 const TITLES = {
   '/': 'InnoMission — Academia, Industry & Government Innovation',
-  '/programs': 'Programs, Training & Innovation Quizzes — InnoMission',
+  '/programs': 'Programs & Trainings — InnoMission',
   '/challenges': 'Global Open Innovation Challenges — InnoMission',
   '/inspire': 'Inspire: Videos, Dialogues & Insights — InnoMission',
   '/collaborate': 'Collaborate With InnoMission',

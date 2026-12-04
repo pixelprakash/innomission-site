@@ -20,7 +20,7 @@ export default function Programs() {
       <section className="v2-head">
         <div className="rd-wrap v2-head__grid">
           <div>
-            <h1 className="rd-h1 rd-h1--page">Programs, Training &amp; <Accent>Innovation Quizzes</Accent></h1>
+            <h1 className="rd-h1 rd-h1--page">Programs &amp; <Accent>Trainings</Accent></h1>
             <p className="rd-lede rd-lede--lg">Practical, studio-tested training and interactive assessments designed to equip students, educators, and corporate teams with applied innovation skills.</p>
           </div>
           <PrototypeSketch />
