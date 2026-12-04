@@ -65,7 +65,10 @@ export default function Programs() {
               {MODULES.map((m) => (
                 <details key={m.name}>
                   <summary>{m.name}</summary>
-                  <p>{m.text}</p>
+                  <div className="v2-modules__body">
+                    <p>{m.text}</p>
+                    <img src={m.image} alt={m.alt} width="900" height="600" loading="lazy" />
+                  </div>
                 </details>
               ))}
             </div>
