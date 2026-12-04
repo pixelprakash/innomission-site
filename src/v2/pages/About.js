@@ -69,6 +69,7 @@ export default function About() {
                     </div>
                     <h3>{m.name}</h3>
                     {m.title && <p className="rd-person__title">{m.title}</p>}
+                    {m.detail && <p className="rd-person__title">{m.detail}</p>}
                     {m.url && <LinkedInButton name={m.name} url={m.url} />}
                   </article>
                 </li>

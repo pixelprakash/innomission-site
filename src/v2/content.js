@@ -82,7 +82,7 @@ export const HOME = {
     },
     {
       title: 'For Industry & Enterprises',
-      text: 'Sponsor targeted innovation challenges, upskill product teams, or engage our Principal-led Product & UX Consulting practice.',
+      text: 'Sponsor targeted innovation challenges, upskill product teams, or engage our Expert-led Product & UX Consulting practice.',
       action: 'Partner With Us',
       to: '/contact?type=ux',
     },
@@ -257,7 +257,7 @@ export const OFFERINGS = [
     id: 'ux',
     name: 'Product & UX Innovation Consulting',
     bestFor: 'Enterprises, GCCs & Funded Startups',
-    scope: 'Principal-led UX strategy, ethnographic user research, enterprise workflow simplification, design systems, and patent ideation sprints backed by 20+ years of global Fortune 500 leadership.',
+    scope: 'Expert-led UX strategy, ethnographic user research, enterprise workflow simplification, design systems, and patent ideation sprints backed by 20+ years of global Fortune 500 leadership.',
     deliverables: ['UX Readiness Audit', 'System Architecture & Prototypes', 'Usability Validation', 'Patent Ideation Workshops'],
   },
   {

@@ -305,11 +305,11 @@ export const INSTAGRAM_REELS = [
    (e.g. '/media/team/ganesh.jpg') to show a photo instead of initials. */
 export const TEAM = {
   advisory: [
-    { name: 'Ganesh Kumar Malthurkar', title: 'Founder, Researcher & Innovator', url: 'https://www.linkedin.com/in/ganeshmalthurkar/', photo: '' },
+    { name: 'Ganesh Kumar Malthurkar', title: 'Founder, Sculptor & Innovator', detail: 'PhD Scholar (Art & Design Education), IIT Hyderabad', url: 'https://www.linkedin.com/in/ganeshmalthurkar/', photo: '' },
     { name: 'Dr. Divakar Sadam', title: 'Entrepreneur & Startup Advisor', url: 'https://www.linkedin.com/in/dr-divakar-sadam-15065638/', photo: '/media/team/divakar-sadam.webp' },
     { name: 'Ravi Tej', title: 'Product Design & AI Mentor', url: 'https://www.linkedin.com/in/tejj/', photo: '/media/team/ravi-tej.webp' },
     { name: 'Akkireddy (Akki) Prakash', title: 'Product Design Strategy Mentor', url: 'https://www.linkedin.com/in/akki4design/', photo: '/media/team/akki-prakash.webp' },
-    { name: 'Eswar Reddy', title: 'Innovations Evangelist', url: 'https://www.linkedin.com/in/eswar-reddy-ux/', photo: '/media/team/eswar-reddy.webp' },
+    { name: 'Eswar Reddy', title: 'Innovation Evangelist', url: 'https://www.linkedin.com/in/eswar-reddy-ux/', photo: '/media/team/eswar-reddy.webp' },
     { name: 'Surya Prakash Musunuri', title: 'Design Engineer', url: 'https://www.linkedin.com/in/suryaprakashmusunuri/', photo: '/media/team/surya-prakash.webp' },
     { name: 'Rajesh Mindi', title: 'Media Entrepreneur', url: 'https://www.linkedin.com/in/rajesh-mindi-b78b5215/', photo: '/media/team/rajesh-mindi.webp' },
   ],
