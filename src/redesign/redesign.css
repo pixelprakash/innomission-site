@@ -358,6 +358,8 @@ html[data-ab='on'] .rd-footer { padding-bottom: calc(88px + env(safe-area-inset-
 /* partner logos (v1 and v2) */
 .rd-logos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: center; justify-items: center; margin-top: 32px; }
 .rd-logos img { display: block; max-width: 100%; object-fit: contain; }
+/* in the two-column phone layout, an odd last logo sits centred on its own row */
+.rd-logos li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
 .rd-logos span { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.01em; color: var(--rd-ink); }
 .rd-logos--left { justify-items: start; }
 

@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useScrolled } from '../hooks';
 import { Button } from '../redesign/ui';
-import LivingLogo from '../components/LivingLogo';
+// Animated logo paused for now: uncomment this import and <LivingLogo /> below to bring it back
+// import LivingLogo from '../components/LivingLogo';
 import { NAV } from './content';
 
 export default function Header() {
@@ -22,7 +23,8 @@ export default function Header() {
     <header className={`rd-header v2-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="rd-header__bar">
         <Link to="/" className="rd-logo" aria-label="InnoMission — home">
-          <LivingLogo />
+          {/* <LivingLogo /> */}
+          <img src="/logo.png" alt="InnoMission" />
         </Link>
 
         <nav className="rd-nav" aria-label="Main">

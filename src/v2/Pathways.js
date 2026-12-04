@@ -21,8 +21,8 @@ const CIRCLES = [
 /* what happens where two meet (wording drawn from the offerings) */
 const MEETS = [
   { pair: 'Academia + Industry', text: 'Research bridges', pos: { left: '50%', top: '28%' }, of: [0, 1] },
-  { pair: 'Academia + Government', text: 'Capacity building', pos: { left: '36.5%', top: '57%' }, of: [0, 2] },
-  { pair: 'Industry + Government', text: 'Open challenges', pos: { left: '63.5%', top: '57%' }, of: [1, 2] },
+  { pair: 'Academia + Government', text: 'Capacity building', pos: { left: '35.5%', top: '57%' }, of: [0, 2] },
+  { pair: 'Industry + Government', text: 'Open challenges', pos: { left: '64.5%', top: '57%' }, of: [1, 2] },
 ];
 
 export default function Pathways() {
@@ -47,7 +47,7 @@ export default function Pathways() {
           {MEETS.map((m) => (
             <span key={m.pair} className={`v2-helix__meet ${on !== null && m.of.includes(on) ? 'is-on' : ''}`} style={m.pos} aria-hidden="true">{m.text}</span>
           ))}
-          <span className="v2-helix__centre">Inno<br />Mission</span>
+          <span className="v2-helix__centre">InnoMission</span>
         </div>
 
         <figcaption>
