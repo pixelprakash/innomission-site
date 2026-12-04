@@ -46,6 +46,66 @@ const Person = ({ x, y, c = CORAL, s = 1, arm = 'down' }) => (
   </g>
 );
 
+/* ── Inspire: one small drawing per video series ──
+   Decorative (the name sits beside it). The colour is a separate layer so the
+   chooser can print it only on the selected series. */
+function Spot({ children }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg className="v2-spot" viewBox="-2 -2 100 76" aria-hidden="true" focusable="false">
+      <filter id={id} x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="4" />
+        <feDisplacementMap in="SourceGraphic" scale="1.6" />
+      </filter>
+      <g filter={`url(#${id})`} stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        {children}
+      </g>
+    </svg>
+  );
+}
+const Print = ({ d, c }) => <path className="v2-spot__print" d={d} fill={c} stroke="none" transform="translate(4 3)" />;
+const Shape = ({ d, c }) => (<><path d={d} fill={PAPER} stroke="none" />{c && <Print d={d} c={c} />}<path d={d} /></>);
+
+export const SERIES_ART = {
+  /* a stack of screens */
+  all: () => (
+    <Spot>
+      <Shape d="M24 6 L84 5 L85 42 L25 44 Z" />
+      <Shape d="M17 14 L77 13 L78 51 L19 53 Z" />
+      <Shape d="M9 23 L70 21 L72 63 L11 65 Z" c={SAND} />
+      <Shape d="M33 33 L52 43 L34 53 Z" c={CORAL} />
+    </Spot>
+  ),
+  /* a microphone, being spoken into */
+  voices: () => (
+    <Spot>
+      <Shape d="M37 12 C37 1 59 1 59 12 L59 32 C59 44 37 44 37 32 Z" c={CORAL} />
+      <path d="M41 15 L55 15 M41 23 L55 23 M41 31 L55 31" />
+      <path d="M29 29 C29 57 67 57 67 29 M48 50 L48 63 M34 65 L63 64" />
+      <path d="M22 13 Q15 22 22 32 M13 7 Q2 22 13 38 M74 13 Q81 22 74 32 M83 7 Q94 22 83 38" />
+    </Spot>
+  ),
+  /* a paper plane taking off */
+  future: () => (
+    <Spot>
+      <Shape d="M26 27 L90 5 L66 58 L49 42 Z" c={TEAL} />
+      <path d="M49 42 L90 5 M49 42 L47 60 L57 50" />
+      <path d="M4 66 C17 72 33 68 36 55" strokeDasharray="2 7" />
+    </Spot>
+  ),
+  /* a speaker at a lectern, slides behind */
+  conference: () => (
+    <Spot>
+      <Shape d="M5 6 L55 4 L56 42 L7 44 Z" />
+      <path d="M15 16 L44 15 M15 25 L35 25 M15 34 L40 33" />
+      <Shape d="M56 48 C56 29 86 29 86 48 Z" c={CORAL} />
+      <circle cx="71" cy="22" r="8.5" fill={PAPER} />
+      <Shape d="M52 45 L91 44 L86 53 L57 54 Z" c={SAND} />
+      <path d="M61 54 L59 68 M82 53 L84 68 M50 69 L93 68" />
+    </Spot>
+  ),
+};
+
 /* ── Programs: a prototyping table ── */
 export const PrototypeSketch = () => (
   <Sheet label="Two people building a cardboard prototype at a table with sticky notes">

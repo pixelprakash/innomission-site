@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { Accent, ArrowLink, ReelEmbed } from '../../redesign/ui';
 import { YOUTUBE_SERIES, INSTAGRAM_REELS, SOCIAL_LINKS } from '../../utils/constants';
-import { SERIES, VOICES_REELS } from '../content';
+import { SERIES, VOICES_REELS, CONFERENCE_PLAYLIST, CONFERENCE_TALKS } from '../content';
+import { SERIES_ART } from '../art';
 import { YouTubeIcon, LinkedInIcon, InstagramIcon } from '../SocialIcons';
 
 const TABS = [
-  ['all', 'All Videos'],
-  ['voices', 'Voices of Innovations'],
-  ['future', 'Future Innovators'],
-  ['conference', 'Conference Talks'],
+  ['all', 'All Videos', 'All three series'],
+  ['voices', 'Voices of Innovations', 'Interviews with innovators'],
+  ['future', 'Future Innovators', 'Students and young founders'],
+  ['conference', 'Conference Talks', 'Dialogues from ServDes’25'],
 ];
 
 const Video = ({ url, title }) => (
@@ -21,7 +22,6 @@ export default function Inspire() {
   const [tab, setTab] = useState('all');
   const show = (k) => tab === 'all' || tab === k;
   const voices = YOUTUBE_SERIES[0];
-  const servdes = YOUTUBE_SERIES[2];
   const voicesPlaylist = voices.embedUrl.replace('embed/videoseries', 'playlist');
 
   return (
@@ -38,10 +38,19 @@ export default function Inspire() {
           </figure>
         </div>
         <div className="rd-wrap">
-          <div className="rd-filters v2-filters" role="group" aria-label="Show">
-            {TABS.map(([v, label]) => (
-              <button key={v} type="button" className={`rd-chip ${tab === v ? 'is-on' : ''}`} aria-pressed={tab === v} onClick={() => setTab(v)}>{label}</button>
-            ))}
+          <div className="v2-channels" role="group" aria-label="Choose what to watch">
+            {TABS.map(([v, label, note]) => {
+              const Art = SERIES_ART[v];
+              return (
+                <button key={v} type="button" className={`v2-channel v2-channel--${v} ${tab === v ? 'is-on' : ''}`} aria-pressed={tab === v} onClick={() => setTab(v)}>
+                  <Art />
+                  <span className="v2-channel__text">
+                    <span className="v2-channel__name">{label}</span>
+                    <span className="v2-channel__note">{note}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -79,12 +88,24 @@ export default function Inspire() {
 
       {show('conference') && (
         <section className="v2-series" aria-labelledby="conf-title">
-          <div className="rd-wrap v2-series__split">
-            <div>
+          <div className="rd-wrap">
+            <div className="v2-series__row">
               <h2 id="conf-title" className="rd-h2">{SERIES.conference.name}</h2>
-              <p className="rd-body">{SERIES.conference.text}</p>
+              <div>
+                <p className="rd-body">{SERIES.conference.text}</p>
+                <ArrowLink href={`https://www.youtube.com/playlist?list=${CONFERENCE_PLAYLIST}`} target="_blank" rel="noopener noreferrer">Watch the series on YouTube</ArrowLink>
+              </div>
             </div>
-            <Video url={servdes.embedUrl} title="ServDes 2025 conference playlist" />
+            <ul className="v2-talks">
+              {CONFERENCE_TALKS.map((t) => (
+                <li key={t.video}>
+                  <Video url={`https://www.youtube.com/embed/${t.video}`} title={`${t.title}, ${t.name}`} />
+                  <h3>{t.title}</h3>
+                  <p className="v2-talks__name">{t.name}</p>
+                  <p className="v2-talks__role">{t.role}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

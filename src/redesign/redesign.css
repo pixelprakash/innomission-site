@@ -314,7 +314,9 @@ html[data-design='redesign'] body, html[data-design='v2'] body { background: #ff
 /* Reels */
 .rd-reels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 420px; margin-inline: auto; }
 .rd-reel { background: #fff; border: 1px solid var(--rd-line); border-radius: var(--rd-radius-sm); overflow: hidden; box-shadow: 0 14px 36px rgba(39, 16, 42, 0.08); }
-.rd-reel iframe { display: block; width: 100%; height: 640px; border: 0; background: #fff; }
+/* Instagram draws a 56px bar (account name and "View profile") inside its own frame, where our
+   CSS cannot reach, so the frame is slid up and the card clips the bar off */
+.rd-reel iframe { display: block; width: 100%; height: 640px; margin-top: -56px; border: 0; background: #fff; }
 .rd-sechead { margin: 0; }
 .rd-rowhead .rd-sechead { margin: 0; }
 

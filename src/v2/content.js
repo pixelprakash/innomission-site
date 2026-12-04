@@ -199,7 +199,7 @@ export const TRACKS = [
 export const SERIES = {
   voices: {
     name: 'Voices of Innovations',
-    text: 'In-depth interviews with industry veterans, design leaders, and ecosystem builders sharing tactical lessons from shipping real innovations.',
+    text: 'In-depth interviews with innovators, industry veterans, design leaders, and ecosystem builders sharing tactical lessons from shipping real innovations.',
   },
   future: {
     name: 'Future Innovators',
@@ -211,10 +211,21 @@ export const SERIES = {
   },
 };
 
+/* The four ServDes’25 interviews from the conference playlist on youtube.com/@Inno_mission.
+   Names and roles are as printed on each video's thumbnail. */
+export const CONFERENCE_PLAYLIST = 'PLBOGkjVPZGkWnqFmCMeNqxFfvqMlrUJVM';
+export const CONFERENCE_TALKS = [
+  { video: 'j_PDlxxK32g', title: 'Design for Participation and Humanity', name: 'Peter Martin', role: 'Assistant Professor in Design, Virginia Commonwealth University' },
+  { video: '9WvRC7TTwdA', title: 'The Digital Mission of India', name: 'Vivek Sawant', role: 'Keynote speaker; Chief Mentor, Maharashtra Knowledge Corporation (MKCL)' },
+  { video: 'UWmHH1idEnU', title: 'Empowering Diversity & Lasting Impact', name: 'Dr. Prasad Onkar', role: 'ServDes’25 Conference Chair; Associate Professor of Design, IIT Hyderabad' },
+  { video: 'dIgYhpJ_0Sw', title: 'The Vision for ServDes’25', name: 'Dr. Ravi Mahamuni', role: 'ServDes’25 Conference Chair; Head, Design Research Lab, TCS Research' },
+];
+
 /* Instagram reels posted as "Voices of Innovations" on @inno_mission */
 export const VOICES_REELS = [
   { code: 'DTMmKtWEVVd', title: 'Voices of Innovations: Smart Infrastructure, Murali Duddi, IIT Hyderabad' },
   { code: 'DTQn_ixEtbg', title: 'Voices of Innovations: multi-utility drone fleet, Nikhil, IIT Hyderabad' },
+  { code: 'DTMkv_VEePH', title: 'Voices of Innovations: running a business on wheels, a design for street vendors, Avisa Automotive' },
 ];
 
 /* home page "Stories from the community": one video from each series, taken
