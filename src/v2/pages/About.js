@@ -17,10 +17,10 @@ const LinkedInButton = ({ name, url }) => (
 export default function About() {
   return (
     <main id="main-content">
-      <section className="v2-head v2-head--statement">
+      <section className="v2-head">
         <div className="rd-wrap v2-head__grid">
           <div>
-            <h1 className="rd-h1">A Practice and a <Accent>School of Thought</Accent></h1>
+            <h1 className="rd-h1 rd-h1--page">A Practice and a <Accent>School of Thought</Accent></h1>
             <p className="rd-lede rd-lede--lg">{ABOUT.intro}</p>
           </div>
           <BridgeSketch />

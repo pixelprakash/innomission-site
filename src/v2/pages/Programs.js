@@ -28,7 +28,7 @@ export default function Programs() {
   return (
     <main id="main-content">
       <section className="v2-head">
-        <div className="rd-wrap v2-head__grid v2-head__grid--photo">
+        <div className="rd-wrap v2-head__grid">
           <div>
             <h1 className="rd-h1 rd-h1--page">Programs &amp; <Accent>Trainings</Accent></h1>
             <p className="rd-lede rd-lede--lg">Practical, studio-tested training and interactive assessments designed to equip students, educators, and corporate teams with applied innovation skills.</p>
