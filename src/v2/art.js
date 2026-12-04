@@ -233,24 +233,6 @@ export const UpcycleSketch = () => (
   </Sheet>
 );
 
-/* ── About: three disciplines overlapping ── */
-export const VennSketch = () => (
-  <Sheet w={420} h={330} label="Three overlapping circles: applied fine arts, human-centred design and doctoral research">
-    <circle cx="160" cy="126" r="96" fill={CORAL} fillOpacity="0.22" stroke="none" />
-    <circle cx="268" cy="126" r="96" fill={TEAL} fillOpacity="0.22" stroke="none" />
-    <circle cx="214" cy="214" r="96" fill={SAND} fillOpacity="0.6" stroke="none" />
-    <circle cx="156" cy="122" r="96" />
-    <circle cx="264" cy="122" r="96" />
-    <circle cx="210" cy="210" r="96" />
-    <g stroke="none" fill={INK} fontSize="15.5" fontFamily="var(--rd-sans)" textAnchor="middle">
-      <text x="114" y="96">Applied</text><text x="114" y="116">fine arts</text>
-      <text x="298" y="88" fontSize="14">Human-</text><text x="298" y="106" fontSize="14">centred design</text>
-      <text x="210" y="262">Doctoral</text><text x="210" y="282">research</text>
-    </g>
-    <path d="M200 156 q10 -12 20 0 q-2 16 -10 20 q-8 -4 -10 -20 Z" fill={CORAL} />
-  </Sheet>
-);
-
 /* ═════════ QUIZ SCENES (16:9) ═════════ */
 const Quiz = ({ label, children }) => <Sheet w={480} h={270} label={label} className="v2-art--scene">{children}</Sheet>;
 

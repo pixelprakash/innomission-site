@@ -293,7 +293,6 @@ export const ABOUT = {
   intro: 'Founded in Hyderabad with a global outlook, InnoMission bridges the worlds of academic inquiry, enterprise execution, and public impact.',
   mission: 'To build practical bridges between academia, industry, and government by educating and inspiring students, enabling hands-on innovation training, and co-creating scalable solutions to real-world challenges.',
   vision: 'To grow into a trusted global platform for open innovation programs, interactive skill diagnostics, inspiring dialogues, and high-impact cross-sector partnerships.',
-  distinction: 'Unlike traditional consulting agencies or isolated academic labs, InnoMission integrates applied fine arts, enterprise human-centered design, and doctoral research rigor—turning complex theoretical ideas into tangible, culturally grounded solutions.',
 };
 
 /* photos for the advisory board (names come from TEAM in utils/constants);

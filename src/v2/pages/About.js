@@ -1,7 +1,6 @@
 import React from 'react';
 import { Accent, SectionHead } from '../../redesign/ui';
-import { TEAM, initialsOf } from '../../utils/constants';
-import { VennSketch } from '../art';
+import { TEAM, PROCESS_STEPS, initialsOf } from '../../utils/constants';
 import Partner from '../Partner';
 import { LinkedInIcon } from '../SocialIcons';
 import { ABOUT, ADVISORY_PHOTOS } from '../content';
@@ -37,13 +36,18 @@ export default function About() {
         </div>
       </section>
 
-      <section className="rd-section rd-section--cream2" aria-labelledby="distinct-title">
-        <div className="rd-wrap rd-split">
-          <VennSketch />
-          <div>
-            <h2 id="distinct-title" className="rd-h2">Our Institutional <Accent tone="teal">Distinction</Accent></h2>
-            <p className="rd-body">{ABOUT.distinction}</p>
-          </div>
+      <section id="process" className="rd-section rd-section--cream2" aria-labelledby="process-title">
+        <div className="rd-wrap">
+          <SectionHead id="process-title" title={<>From first conversation to <Accent tone="teal">lasting impact</Accent></>} />
+          <ol className="rd-steps">
+            {PROCESS_STEPS.map((s) => (
+              <li key={s.step}>
+                <span className="rd-steps__num">{s.step}</span>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
