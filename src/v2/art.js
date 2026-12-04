@@ -106,6 +106,50 @@ export const SERIES_ART = {
   ),
 };
 
+/* ── Collaborate: one small drawing per kind of partner ── */
+export const OFFER_ART = {
+  /* an interface being designed */
+  ux: () => (
+    <Spot>
+      <Shape d="M6 8 L86 6 L87 58 L8 60 Z" />
+      <path d="M7 19 L86 17" />
+      <Shape d="M15 27 L42 26 L43 50 L16 51 Z" c={CORAL} />
+      <path d="M52 29 L77 28 M52 38 L70 37 M52 47 L64 46" />
+      <Shape d="M66 44 L90 56 L80 58 L86 68 L80 71 L75 61 L68 68 Z" c={SAND} />
+    </Spot>
+  ),
+  /* a mortarboard */
+  academia: () => (
+    <Spot>
+      <Shape d="M24 34 L25 54 C36 66 60 66 72 53 L72 33 L48 44 Z" c={SAND} />
+      <Shape d="M3 25 L47 7 L93 23 L49 44 Z" c={TEAL} />
+      <path d="M48 25 L81 31 L83 53" />
+      <Shape d="M78 53 L88 53 L90 66 L76 66 Z" c={CORAL} />
+    </Spot>
+  ),
+  /* a public building with its flag up */
+  government: () => (
+    <Spot>
+      <path d="M48 17 L48 2" />
+      <Shape d="M48 3 L66 6 L48 11 Z" c={CORAL} />
+      <Shape d="M8 32 L48 16 L88 31 Z" c={SAND} />
+      <path d="M17 36 L18 58 M33 36 L33 58 M48 36 L48 58 M63 36 L63 58 M79 36 L78 58" />
+      <Shape d="M9 58 L87 57 L88 64 L8 65 Z" c={SAND} />
+      <path d="M3 71 L93 70" />
+    </Spot>
+  ),
+  /* a seedling someone is backing */
+  sponsor: () => (
+    <Spot>
+      <path d="M48 46 C49 34 47 28 48 20" />
+      <Shape d="M48 28 C36 30 24 22 24 10 C38 8 48 15 48 28 Z" c={TEAL} />
+      <Shape d="M48 22 C48 9 59 2 73 4 C73 18 62 24 48 22 Z" c={TEAL} />
+      <Shape d="M29 46 L67 45 L61 69 L35 70 Z" c={CORAL} />
+      <path d="M12 38 L18 44 M84 35 L77 42 M9 56 L18 56 M87 54 L78 55" />
+    </Spot>
+  ),
+};
+
 /* ── Programs: a prototyping table ── */
 export const PrototypeSketch = () => (
   <Sheet label="Two people building a cardboard prototype at a table with sticky notes">
@@ -126,21 +170,116 @@ export const PrototypeSketch = () => (
   </Sheet>
 );
 
-/* ── Challenges: a world, stitched ── */
-export const GlobeSketch = () => (
-  <Sheet label="Line drawing of a globe with project teams connected across it">
-    <circle cx="206" cy="154" r="118" fill={TEAL} fillOpacity="0.16" stroke="none" />
-    <circle cx="200" cy="150" r="118" />
-    <path d="M82 150 L318 150 M96 96 Q200 124 304 96 M96 204 Q200 176 304 204" />
-    <path d="M200 32 Q120 150 200 268 M200 32 Q280 150 200 268 M200 32 L200 268" />
-    <path d="M110 96 Q180 20 262 100 Q300 150 252 212 Q190 262 130 200 Z" strokeDasharray="3 9" stroke={CORAL} strokeWidth="3" />
-    {[[110, 96, CORAL], [262, 100, SAND], [252, 212, CORAL], [130, 200, SAND]].map(([x, y, c]) => (
-      <g key={`${x}-${y}`}>
-        <circle cx={x + 3} cy={y + 3} r="13" fill={c} stroke="none" />
-        <circle cx={x} cy={y} r="13" />
-        <path d={`M${x - 4} ${y} L${x + 4} ${y} M${x} ${y - 4} L${x} ${y + 4}`} />
-      </g>
-    ))}
+/* ── Challenges: a mixed team working one real problem ──
+   Fuller figures than the other scenes: faces, hands and clothes. A limb is an
+   ink stroke with a narrower colour stroke on top, so it reads as a sleeve. */
+const SKIN = ['#c98e63', '#a8704a', '#dfa983'];
+const PLUM = '#6d4670';
+
+const Limb = ({ d, c, w = 13 }) => (
+  <>
+    <path d={d} strokeWidth={w + 4.4} />
+    <path d={d} stroke={c} strokeWidth={w} />
+  </>
+);
+const Hand = ({ x, y, skin }) => <circle cx={x} cy={y} r="6.5" fill={skin} />;
+const Face = ({ x, y, look = 0 }) => (
+  <>
+    <circle cx={x - 6 + look} cy={y - 1} r="1.9" fill={INK} stroke="none" />
+    <circle cx={x + 6 + look} cy={y - 1} r="1.9" fill={INK} stroke="none" />
+    <path d={`M${x - 4 + look} ${y + 8} q4 4 9 -1`} strokeWidth="1.8" />
+  </>
+);
+
+export const ChallengeSketch = () => (
+  <Sheet w={460} h={350} wobble={1.7} label="Three people working on a neighbourhood model: a wheelchair user sketching ideas, a woman placing a tree beside a house with a solar roof, and a man pointing to a pinned plan">
+    <path d="M10 338 L450 336" />
+
+    {/* the neighbourhood outside */}
+    <Block d="M22 74 L62 72 L63 138 L23 140 Z" c={SAND} />
+    <Block d="M62 96 L104 94 L105 137 L63 138 Z" c="#fff" />
+    <path d="M32 86 h8 M48 85 h8 M32 100 h8 M48 99 h8 M32 114 h8 M48 113 h8 M74 108 h8 M88 107 h8 M74 122 h8 M88 121 h8" />
+
+    {/* the pinned plan */}
+    <Block d="M248 26 L346 22 L350 108 L252 112 Z" c="#fff" />
+    <path d="M262 92 C276 60 296 96 308 66 S330 52 336 46" stroke={CORAL} strokeWidth="2.6" strokeDasharray="3 7" />
+    <Block d="M260 38 L284 37 L285 58 L261 59 Z" c={SAND} />
+    <Block d="M310 80 L334 79 L335 98 L311 99 Z" c={TEAL} />
+    <circle cx="298" cy="24" r="4.5" fill={CORAL} />
+
+    {/* woman behind the table */}
+    <Block d="M178 148 Q206 132 236 148 L242 236 L172 236 Z" c={TEAL} />
+    <path d="M197 134 L196 148 Q206 158 217 147 L216 133" fill={SKIN[1]} />
+    <circle cx="206" cy="117" r="19" fill={SKIN[1]} />
+    <path d="M187 119 Q182 92 208 94 Q232 95 226 122 Q222 106 212 103 Q202 112 187 119 Z" fill={INK} />
+    <circle cx="229" cy="101" r="9" fill={INK} />
+    <Face x={206} y={119} />
+
+    {/* table and the model on it */}
+    <Block d="M126 232 L340 229 L342 243 L128 246 Z" c="#e9c58a" />
+    <path d="M142 246 L136 337 M326 243 L334 336 M140 300 L329 298" />
+    <Block d="M150 196 L188 195 L189 231 L151 232 Z" c="#fff" />
+    <Block d="M143 198 L168 174 L196 196 Z" c={CORAL} />
+    <path d="M163 231 L163 212 L176 212 L176 231" />
+    <path d="M151 184 L166 170 L179 180 L164 194 Z" fill={PLUM} />
+    <path d="M157 189 L172 175" stroke={PAPER} strokeWidth="1.4" />
+    <Block d="M298 200 L322 199 L324 230 L300 231 Z" c={SAND} />
+    <path d="M298 200 Q310 188 322 199 M299 214 L323 213" />
+    <path d="M276 230 L276 214" />
+    <circle cx="276" cy="202" r="14" fill={TEAL} />
+
+    {/* her arms reach over the model */}
+    <Limb d="M184 158 Q178 194 202 213" c={TEAL} />
+    <Hand x={208} y={217} skin={SKIN[1]} />
+    <Limb d="M229 158 Q256 186 262 206" c={TEAL} />
+    <Hand x={265} y={211} skin={SKIN[1]} />
+
+    {/* man pointing to the plan */}
+    <Limb d="M386 240 L378 326" c={PLUM} w={15} />
+    <Limb d="M404 240 L411 326" c={PLUM} w={15} />
+    <path d="M382 328 L362 330 Q360 337 368 337 L384 336 Z M408 328 L424 330 Q428 337 418 337 L406 336 Z" fill={INK} />
+    <Block d="M370 156 Q394 142 418 156 L416 244 L374 246 Z" c={SAND} />
+    <path d="M386 142 L386 154 Q395 162 403 153 L402 141" fill={SKIN[0]} />
+    <circle cx="393" cy="124" r="19" fill={SKIN[0]} />
+    <path d="M374 122 Q372 99 396 101 Q418 102 413 126 Q408 111 398 112 Q386 108 374 122 Z" fill={INK} />
+    <path d="M377 130 Q379 147 393 146 Q408 146 410 128 Q404 139 393 137 Q383 138 377 130 Z" fill={INK} />
+    <circle cx="384" cy="122" r="6.5" strokeWidth="1.6" />
+    <circle cx="400" cy="122" r="6.5" strokeWidth="1.6" />
+    <path d="M390.5 122 h3" strokeWidth="1.6" />
+    <circle cx="383" cy="122" r="1.6" fill={INK} stroke="none" />
+    <circle cx="399" cy="122" r="1.6" fill={INK} stroke="none" />
+    <path d="M389 133 q4 3 8 0" stroke={PAPER} strokeWidth="1.6" />
+    <Limb d="M375 164 Q352 154 346 104" c={SAND} />
+    <Hand x={345} y={97} skin={SKIN[0]} />
+    <path d="M343 91 L337 82" strokeWidth="4" />
+    <Limb d="M415 166 Q430 206 400 214" c={SAND} />
+    <Block d="M366 192 L398 190 L401 218 L369 220 Z" c={CORAL} />
+    <Hand x={399} y={214} skin={SKIN[0]} />
+
+    {/* wheelchair user, sketching */}
+    <path d="M40 214 L48 280 L100 280 M40 214 L30 212" strokeWidth="4" />
+    <Limb d="M66 266 L112 268 L120 316" c="#4a5a78" w={16} />
+    <path d="M116 316 L136 318 Q142 326 132 327 L114 325 Z" fill={INK} />
+    <path d="M108 280 L122 322 L138 330" />
+    <Block d="M50 206 Q70 194 88 208 L94 270 L54 274 Z" c={CORAL} />
+    <path d="M64 192 L63 205 Q72 212 80 204 L80 192" fill={SKIN[2]} />
+    <circle cx="73" cy="176" r="18" fill={SKIN[2]} />
+    <path d="M62 190 Q46 200 48 178 Q46 154 74 155 Q94 156 92 176 Q86 164 74 166 Q66 172 62 190 Z" fill={INK} />
+    <Face x={75} y={178} look={4} />
+    <Block d="M102 224 L134 218 L140 250 L108 256 Z" c="#fff" />
+    <path d="M110 233 L128 230 M112 241 L124 239" strokeWidth="1.6" />
+    <Limb d="M70 216 Q70 250 108 248" c={CORAL} />
+    <Hand x={112} y={247} skin={SKIN[2]} />
+    <path d="M112 244 L124 230" strokeWidth="3" />
+    <circle cx="62" cy="296" r="40" />
+    <circle cx="62" cy="296" r="31" />
+    <circle cx="62" cy="296" r="5" fill={SAND} />
+    <path d="M62 265 L62 327 M31 296 L93 296 M40 274 L84 318 M84 274 L40 318" strokeWidth="1.4" />
+    <circle cx="128" cy="328" r="9" fill={SAND} />
+
+    {/* a plant, because the room is lived in */}
+    <path d="M440 300 Q430 270 438 256 M440 300 Q452 276 450 262 M440 300 Q440 280 444 270" />
+    <Block d="M429 300 L452 299 L449 336 L433 337 Z" c={CORAL} />
   </Sheet>
 );
 

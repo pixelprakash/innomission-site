@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Accent, ArrowLink, Button } from '../../redesign/ui';
-import { GlobeSketch, CityTrack, HeritageTrack } from '../art';
+import { ChallengeSketch, CityTrack, HeritageTrack } from '../art';
 import { CHALLENGE, TRACKS } from '../content';
 
 const ART = { city: CityTrack, heritage: HeritageTrack };
@@ -18,7 +18,7 @@ export default function Challenges() {
               <Button to="/contact?type=sponsor">Sponsor a Challenge</Button>
             </div>
           </div>
-          <GlobeSketch />
+          <ChallengeSketch />
         </div>
         <nav className="rd-wrap v2-jump" aria-label="On this page">
           <Link to="/challenges#active">Active Challenges</Link>

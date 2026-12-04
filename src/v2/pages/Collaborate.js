@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Accent, Button } from '../../redesign/ui';
 import { HOME, OFFERINGS, STEPS } from '../content';
+import { OFFER_ART } from '../art';
 
 /* The three-way balance: choose a corner to see what it brings */
 const NODES = [
@@ -35,6 +36,80 @@ function Balance() {
 
 const TYPE_FOR = { ux: 'ux', academia: 'university', government: 'government', sponsor: 'sponsor' };
 
+/* short names for the folder tabs: who you are, then what we do */
+const TABS = {
+  ux: ['Enterprises', 'Product & UX consulting'],
+  academia: ['Universities', 'Research bridges'],
+  government: ['Government', 'Civic programs'],
+  sponsor: ['R&D & incubators', 'Startup advisory'],
+};
+
+const Tick = () => (
+  <svg viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M3 12 C6 13 8 16 9.5 19 C12 12 16 6 22 3" /></svg>
+);
+
+/* One folder, four tabs. The header and footer link to /collaborate#<id>. */
+function Offerings() {
+  const { hash, key } = useLocation();
+  const linked = OFFERINGS.findIndex((o) => `#${o.id}` === hash);
+  const [on, setOn] = useState(Math.max(linked, 0));
+  const tabs = useRef([]);
+
+  useEffect(() => { if (linked >= 0) setOn(linked); }, [linked, key]);
+
+  const onKeyDown = (e) => {
+    const last = OFFERINGS.length - 1;
+    const next = { ArrowRight: on === last ? 0 : on + 1, ArrowLeft: on === 0 ? last : on - 1, Home: 0, End: last }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    setOn(next);
+    tabs.current[next].focus();
+  };
+
+  return (
+    <div className={`v2-folder v2-folder--${OFFERINGS[on].id}`}>
+      {OFFERINGS.map((o) => <span key={o.id} id={o.id} className="v2-folder__anchor" />)}
+      <div className="v2-folder__tabs" role="tablist" aria-label="Who you are">
+        {OFFERINGS.map((o, i) => {
+          const Art = OFFER_ART[o.id];
+          return (
+            <button
+              key={o.id}
+              ref={(el) => { tabs.current[i] = el; }}
+              type="button"
+              role="tab"
+              id={`tab-${o.id}`}
+              aria-controls={`panel-${o.id}`}
+              aria-selected={on === i}
+              tabIndex={on === i ? 0 : -1}
+              className={`v2-folder__tab v2-folder--${o.id}`}
+              onClick={() => setOn(i)}
+              onKeyDown={onKeyDown}
+            >
+              <Art />
+              <span><b>{TABS[o.id][0]}</b><small>{TABS[o.id][1]}</small></span>
+            </button>
+          );
+        })}
+      </div>
+      {OFFERINGS.map((o, i) => (
+        <div key={o.id} className="v2-folder__sheet" role="tabpanel" id={`panel-${o.id}`} aria-labelledby={`tab-${o.id}`} hidden={on !== i}>
+          <div className="v2-folder__about">
+            <h3>{o.name}</h3>
+            <p className="v2-folder__for"><span>Best for</span> {o.bestFor}</p>
+            <p className="v2-folder__scope">{o.scope}</p>
+            <Button to={`/contact?type=${TYPE_FOR[o.id]}`}>Start this conversation</Button>
+          </div>
+          <div className="v2-folder__get">
+            <h4>What you get</h4>
+            <ul>{o.deliverables.map((d) => <li key={d}><Tick />{d}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Collaborate() {
   return (
     <main id="main-content">
@@ -49,22 +124,10 @@ export default function Collaborate() {
         </div>
       </section>
 
-      <section className="rd-section rd-section--cream2" aria-label="Partnership offerings">
-        <div className="rd-wrap v2-offerings">
-          <nav className="v2-offerings__index" aria-label="Offerings">
-            {OFFERINGS.map((o) => <Link key={o.id} to={`/collaborate#${o.id}`}>{o.name}</Link>)}
-          </nav>
-          <div>
-            {OFFERINGS.map((o) => (
-              <article key={o.id} id={o.id} className="v2-offer">
-                <h2>{o.name}</h2>
-                <p className="v2-offer__for"><span>Best for</span> {o.bestFor}</p>
-                <p>{o.scope}</p>
-                <ul aria-label="Core deliverables">{o.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>
-                <Button to={`/contact?type=${TYPE_FOR[o.id]}`} variant="outline">Start this conversation</Button>
-              </article>
-            ))}
-          </div>
+      <section className="rd-section rd-section--cream2" aria-labelledby="ways-title">
+        <div className="rd-wrap">
+          <h2 id="ways-title" className="rd-h2">Four Ways to <Accent>Work Together</Accent></h2>
+          <Offerings />
         </div>
       </section>
 
