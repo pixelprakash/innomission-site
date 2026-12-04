@@ -46,7 +46,7 @@ export const PARTNERS = ['IIT Hyderabad', 'JNAFAU', 'T-Hub', 'TSAA', 'MiNDI Prod
 export const HOME = {
   title: ['Bridging Academia, Industry & Government for', 'Open Innovation'],
   intro:
-    'A global platform for applied innovation programs, interactive readiness quizzes, inspiration videos, and open challenges—equipping students, enterprises, and public institutions to turn bold ideas into scalable impact.',
+    'A global platform for applied innovation—connecting students, enterprises, and public institutions through hackathons, co-creation, research partnerships, and open challenges to turn bold ideas into scalable impact.',
   pillarsTitle: ['One Platform.', 'Three Stages of Impact.'],
   pillarsIntro:
     'Innovation is not magic—it is a learnable, repeatable practice built through inquiry, hands-on capability, and cross-sector execution.',
