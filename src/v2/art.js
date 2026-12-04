@@ -106,52 +106,6 @@ export const SERIES_ART = {
   ),
 };
 
-/* ── Programs: doodles on the filter notes ── */
-export const PROGRAM_ART = {
-  /* a handful of notes, pinned together */
-  all: () => (
-    <Spot>
-      <Shape d="M8 20 L42 15 L47 49 L13 54 Z" c={TEAL} />
-      <Shape d="M50 11 L85 15 L81 49 L46 45 Z" c={CORAL} />
-      <Shape d="M29 33 L66 32 L67 68 L30 69 Z" c={SAND} />
-      <path d="M38 47 L57 46 M38 57 L50 57" />
-      <circle cx="48" cy="33" r="5" fill={CORAL} />
-    </Spot>
-  ),
-  /* an idea switching on */
-  student: () => (
-    <Spot>
-      <Shape d="M37 49 C36 40 27 37 27 26 C27 12 37 5 48 5 C59 5 69 12 69 26 C69 37 60 40 59 49 Z" c={SAND} />
-      <path d="M40 27 L45 37 L48 29 L51 37 L56 27 M45 37 L45 49 M51 37 L51 49" />
-      <path d="M38 55 L58 54 M39 62 L57 61 M44 69 L52 69" />
-      <path d="M17 26 L7 25 M21 9 L14 3 M79 25 L89 24 M75 8 L82 2 M20 43 L12 49 M76 42 L84 48" />
-    </Spot>
-  ),
-  /* results climbing on a flip chart */
-  executive: () => (
-    <Spot>
-      <Shape d="M11 6 L85 5 L86 53 L12 54 Z" />
-      <Shape d="M22 36 L33 36 L33 46 L22 46 Z" c={TEAL} />
-      <Shape d="M40 28 L51 28 L51 46 L40 46 Z" c={TEAL} />
-      <Shape d="M58 19 L69 19 L69 46 L58 46 Z" c={CORAL} />
-      <path d="M20 27 L40 17 L48 20 L72 10 M65 10 L73 10 L71 17" />
-      <path d="M6 6 L91 5 M30 54 L21 71 M66 54 L76 70 M48 54 L48 66" />
-    </Spot>
-  ),
-  /* a three-minute stopwatch with a question on it */
-  quizzes: () => (
-    <Spot>
-      <path d="M42 3 L54 3 M48 4 L48 12 M70 17 L76 11" />
-      <circle cx="48" cy="42" r="28" fill={PAPER} />
-      <circle className="v2-spot__print" cx="52" cy="45" r="28" fill={CORAL} stroke="none" />
-      <circle cx="48" cy="42" r="21" fill={PAPER} />
-      <circle cx="48" cy="42" r="28" />
-      <path d="M41 36 C41 27 56 27 56 35 C56 41 48 40 48 48" strokeWidth="3" />
-      <circle cx="48" cy="55" r="2" fill={INK} />
-    </Spot>
-  ),
-};
-
 /* ── Collaborate: one small drawing per kind of partner ── */
 export const OFFER_ART = {
   /* an interface being designed */
@@ -326,6 +280,109 @@ export const ChallengeSketch = () => (
     {/* a plant, because the room is lived in */}
     <path d="M440 300 Q430 270 438 256 M440 300 Q452 276 450 262 M440 300 Q440 280 444 270" />
     <Block d="M429 300 L452 299 L449 336 L433 337 Z" c={CORAL} />
+  </Sheet>
+);
+
+/* ── About: three worlds meeting on one bridge ──
+   Each person stands below the place they come from. */
+const Shoe = ({ x, y, dir = 1 }) => (
+  <path d={`M${x} ${y} l${11 * dir} 2 q${2 * dir} 6 ${-6 * dir} 6 l${-9 * dir} -1 Z`} fill={INK} />
+);
+
+export const BridgeSketch = () => (
+  <Sheet w={460} h={356} wobble={1.7} label="A student, a public official and an engineer meeting on a bridge, each standing below the college, civic building or factory they come from">
+    {/* academia: a college with its clock */}
+    <Block d="M40 62 L130 60 L131 104 L41 105 Z" c={SAND} />
+    <Block d="M70 34 L100 33 L101 61 L71 62 Z" c="#fff" />
+    <Block d="M66 34 L85 12 L105 33 Z" c={CORAL} />
+    <circle cx="85.500" cy="47" r="8" fill={PAPER} />
+    <path d="M85.500 42 L85.500 47 L90 49" />
+    <path d="M52 73 h10 v13 h-10 Z M108 72 h10 v13 h-10 Z M78 104 L78 84 Q85 76 93 84 L93 104" />
+    <path d="M28 106 L144 104" />
+
+    {/* government: a dome on columns */}
+    <path d="M230 36 L230 16" />
+    <path d="M230 17 L245 20 L230 25 Z" fill={CORAL} />
+    <Block d="M206 66 Q206 37 230 36 Q254 37 254 65 Z" c={TEAL} />
+    <Block d="M200 66 L260 65 L261 75 L199 76 Z" c="#fff" />
+    <path d="M205 76 L205 99 M217 76 L217 99 M230 76 L230 99 M243 76 L243 99 M255 76 L255 99" />
+    <Block d="M194 99 L266 98 L268 105 L192 106 Z" c={SAND} />
+    <path d="M178 107 L282 106" />
+
+    {/* industry: sawtooth roof and a chimney */}
+    <Block d="M332 105 L332 62 L355 76 L355 62 L378 76 L378 62 L401 76 L401 104 Z" c="#fff" />
+    <Block d="M406 104 L408 40 L421 40 L423 103 Z" c={CORAL} />
+    <path d="M415 31 Q406 24 415 19 Q418 8 431 12 Q442 14 438 22" />
+    <path d="M340 85 h10 v10 h-10 Z M362 85 h10 v10 h-10 Z M384 85 h10 v10 h-10 Z" />
+    <path d="M320 106 L436 104" />
+
+    {/* the far handrail, behind the people */}
+    <path d="M14 250 Q230 204 446 250" />
+    <path d="M40 245 L40 277 M92 236 L92 268 M190 227 L190 259 M268 227 L268 259 M368 236 L368 268 M420 245 L420 277" />
+
+    {/* the student */}
+    <Limb d="M143 214 L140 255" c={PLUM} w={10} />
+    <Limb d="M157 214 L161 255" c={PLUM} w={10} />
+    <Shoe x={140} y={256} dir={-1} />
+    <Shoe x={161} y={256} />
+    <Block d="M127 172 Q116 190 126 211 L141 211 L141 170 Z" c={SAND} />
+    <Block d="M135 170 Q150 160 165 170 L168 216 L132 216 Z" c={CORAL} />
+    <circle cx="131" cy="153" r="8" fill={INK} />
+    <circle cx="150" cy="149" r="15" fill={SKIN[2]} />
+    <path d="M135 152 Q132 131 151 133 Q169 134 165 150 Q157 140 147 142 Q141 148 135 152 Z" fill={INK} />
+    <Face x={152} y={150} look={2} />
+    <Limb d="M162 178 Q172 197 187 189" c={CORAL} w={9} />
+    <Hand x={190} y={187} skin={SKIN[2]} />
+    <Limb d="M138 178 Q130 201 148 205" c={CORAL} w={9} />
+    <Block d="M143 190 L166 188 L168 209 L145 211 Z" c={TEAL} />
+    <Hand x={148} y={205} skin={SKIN[2]} />
+
+    {/* the public official, holding up the idea */}
+    <Limb d="M223 228 L222 252" c={PLUM} w={9} />
+    <Limb d="M237 228 L238 252" c={PLUM} w={9} />
+    <Shoe x={222} y={253} dir={-1} />
+    <Shoe x={238} y={253} />
+    <Block d="M216 166 Q230 156 244 166 L252 232 L208 232 Z" c={TEAL} />
+    <path d="M223 163 L238 196 L234 231" />
+    <circle cx="243" cy="137" r="8" fill={INK} />
+    <circle cx="229" cy="146" r="15" fill={SKIN[1]} />
+    <path d="M214 148 Q211 128 230 130 Q248 131 244 148 Q238 137 228 138 Q219 140 214 148 Z" fill={INK} />
+    <Face x={229} y={147} />
+    <Limb d="M218 175 Q204 196 196 189" c={TEAL} w={9} />
+    <Hand x={194} y={187} skin={SKIN[1]} />
+    <Limb d="M242 173 Q270 168 276 140" c={TEAL} w={9} />
+    <circle cx="282" cy="118" r="13" fill="#f7d774" />
+    <path d="M276 129 L277 137 L287 137 L288 129 M278 142 L286 142 M278 117 L282 123 L286 117 M282 123 L282 130" />
+    <path d="M282 98 L282 90 M299 105 L306 99 M265 105 L258 99 M304 120 L312 121 M260 120 L252 121" />
+    <Hand x={279} y={137} skin={SKIN[1]} />
+
+    {/* the engineer, with the drawings */}
+    <Limb d="M305 214 L301 255" c="#4a5a78" w={11} />
+    <Limb d="M319 214 L324 255" c="#4a5a78" w={11} />
+    <Shoe x={301} y={256} dir={-1} />
+    <Shoe x={324} y={256} />
+    <Block d="M296 170 Q312 160 328 170 L329 217 L295 217 Z" c={SAND} />
+    <path d="M303 166 L305 216 M321 166 L320 216" />
+    <circle cx="312" cy="150" r="15" fill={SKIN[0]} />
+    <path d="M299 156 Q301 170 312 169 Q324 169 325 155 Q320 164 312 162 Q304 163 299 156 Z" fill={INK} />
+    <Face x={310} y={149} look={-2} />
+    <path d="M296 142 Q296 125 312 125 Q328 125 328 142 Z" fill={CORAL} />
+    <path d="M291 142 L333 142 M312 125 L312 134" />
+    <Limb d="M298 178 Q286 200 262 196" c={SAND} w={9} />
+    <Hand x={258} y={195} skin={SKIN[0]} />
+    <Limb d="M326 178 Q342 199 335 213" c={SAND} w={9} />
+    <path d="M321 208 L357 188 L363 198 L327 218 Z" fill="#fff" />
+    <Hand x={335} y={213} skin={SKIN[0]} />
+
+    {/* the bridge itself */}
+    <Block d="M14 282 Q230 236 446 282 L446 297 Q230 251 14 297 Z" c={SAND} />
+    <path d="M66 332 Q230 220 394 332" />
+    <path d="M110 276 L110 306 M170 265 L170 283 M230 260 L230 277 M290 265 L290 283 M350 276 L350 306" />
+    <Block d="M34 294 L66 289 L68 332 L34 332 Z" c={CORAL} />
+    <Block d="M394 289 L426 294 L426 332 L392 332 Z" c={CORAL} />
+
+    {/* water */}
+    <path d="M12 334 q14 -7 28 0 t28 0 M392 336 q14 -7 28 0 t28 0 M92 346 q14 -7 28 0 t28 0 t28 0 M262 346 q14 -7 28 0 t28 0 t28 0" stroke={TEAL} />
   </Sheet>
 );
 

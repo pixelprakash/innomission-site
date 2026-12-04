@@ -4,6 +4,7 @@ import { TEAM, PROCESS_STEPS, initialsOf } from '../../utils/constants';
 import Partner from '../Partner';
 import { LinkedInIcon } from '../SocialIcons';
 import { ABOUT, ADVISORY_PHOTOS } from '../content';
+import { BridgeSketch } from '../art';
 
 /* LinkedIn's own blue and "in" mark */
 const LinkedInButton = ({ name, url }) => (
@@ -17,9 +18,12 @@ export default function About() {
   return (
     <main id="main-content">
       <section className="v2-head v2-head--statement">
-        <div className="rd-wrap">
-          <h1 className="rd-h1">A Practice and a <Accent>School of Thought</Accent></h1>
-          <p className="rd-lede rd-lede--lg">{ABOUT.intro}</p>
+        <div className="rd-wrap v2-head__grid">
+          <div>
+            <h1 className="rd-h1">A Practice and a <Accent>School of Thought</Accent></h1>
+            <p className="rd-lede rd-lede--lg">{ABOUT.intro}</p>
+          </div>
+          <BridgeSketch />
         </div>
       </section>
 

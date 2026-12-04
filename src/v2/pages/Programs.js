@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { Accent, Button } from '../../redesign/ui';
-import { PROGRAM_ART, QUIZ_ART } from '../art';
+import { QUIZ_ART } from '../art';
 import { PROGRAMS, MODULES, QUIZ, QUIZ_INTRO, OTHER_QUIZZES } from '../content';
 
-/* the filters are notes on the board: name, then what is behind it */
-const count = (group) => {
-  const n = PROGRAMS.filter((p) => p.group === group).length;
-  return `${n} ${n === 1 ? 'program' : 'programs'}`;
-};
 const TABS = [
-  ['all', 'All Programs', 'Everything on offer'],
-  ['student', 'Student Bootcamps', count('student')],
-  ['executive', 'Executive Training', count('executive')],
-  ['quizzes', 'Interactive Quizzes', 'Free for students'],
+  ['all', 'All Programs'],
+  ['student', 'Student Bootcamps'],
+  ['executive', 'Executive Training'],
+  ['quizzes', 'Interactive Quizzes'],
 ];
 
 /* public/media/programs/workshop-<name>.webp. The first is shown large (4:3),
@@ -45,17 +40,10 @@ export default function Programs() {
           </ul>
         </div>
         <div className="rd-wrap">
-          <div className="v2-board-notes" role="group" aria-label="Show">
-            {TABS.map(([v, label, note]) => {
-              const Art = PROGRAM_ART[v];
-              return (
-                <button key={v} type="button" className={`v2-sticky v2-sticky--${v} ${tab === v ? 'is-on' : ''}`} aria-pressed={tab === v} onClick={() => setTab(v)}>
-                  <Art />
-                  <span className="v2-sticky__name">{label}</span>
-                  <span className="v2-sticky__note">{note}</span>
-                </button>
-              );
-            })}
+          <div className="v2-segments" role="group" aria-label="Show">
+            {TABS.map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={tab === v} onClick={() => setTab(v)}>{label}</button>
+            ))}
           </div>
         </div>
       </section>
