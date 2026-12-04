@@ -26,7 +26,6 @@ export default function Home() {
         <div className="rd-wrap">
           <figure className="v2-hero__figure">
             <img src="/media/hero.webp" width="2000" height="853" alt="Participants seated in groups while a facilitator with a microphone addresses the room" />
-            <figcaption>“Empowering Art Education: Voices from the Ground” — a workshop in Hyderabad.</figcaption>
           </figure>
         </div>
       </section>

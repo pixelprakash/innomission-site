@@ -17,7 +17,7 @@ export const NAV = [
 ];
 
 export const FOOTER_SUMMARY =
-  'An open innovation platform bridging academia, industry, and government through programs, global challenges, interactive quizzes, and strategic consulting.';
+  'Open innovation solutions bridging academia, industry and government.';
 
 export const FOOTER_COLUMNS = [
   {
@@ -129,7 +129,7 @@ export const PROGRAMS = [
   },
 ];
 
-/* module photos are stock from Pexels (free to use, pexels.com/license), not
+/* except the ABCD sketchnote, module photos are stock from Pexels (free to use, pexels.com/license), not
    InnoMission sessions: replace `image` with your own files in public/media */
 const pexels = (path) => `https://images.pexels.com/photos/${path}?auto=compress&cs=tinysrgb&w=900`;
 
@@ -137,7 +137,8 @@ export const MODULES = [
   { name: 'Faculty Development Programs (STEAM) / Design Pedagogy Training', text: 'Capability development for higher-education educators aligning curricula with applied experiential rubrics.',
     image: pexels('40259557/pexels-photo-40259557/free-photo-of-interactive-classroom-session-with-engaged-students.jpeg'), alt: 'A facilitator leading a training session for adults seated at desks' },
   { name: 'ABCD™ Visual Thinking Workshops', text: 'Structured spatial and visual modeling frameworks for cross-functional alignment.',
-    image: pexels('8000537/pexels-photo-8000537.jpeg'), alt: 'Hands sketching and annotating drawings spread across a table' },
+    image: '/media/modules/abcd-sketchnote.webp', width: 1595, height: 1191, wide: true,
+    alt: 'A hand-drawn visual notes spread: Harness the power of innovation through design thinking, covering biomimicry, emerging tech, new combinations, world café, and a dream, disrupt, discover and insight cycle' },
   { name: 'Lean Startup for Enterprises', text: 'Hypothesis-driven sprint validation for intrapreneurship units.',
     image: pexels('7581110/pexels-photo-7581110.jpeg'), alt: 'A team standing around a progress board covered in sticky notes' },
 ];
