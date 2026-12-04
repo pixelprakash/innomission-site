@@ -8,10 +8,6 @@
 export const EMAIL = 'contact@innomission.in';
 export const HQ = 'Hyderabad, Telangana, India';
 
-/* Set to a form service URL (e.g. Formspree) to receive inquiries by POST.
-   While empty, "Send Inquiry" opens the visitor's own email app instead. */
-export const INQUIRY_ENDPOINT = '';
-
 export const NAV = [
   { label: 'Programs', path: '/programs' },
   { label: 'Challenges', path: '/challenges' },

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Button } from '../redesign/ui';
-import { EMAIL, HQ, INQUIRY_ENDPOINT, INQUIRY_TYPES, PARTNER_INTRO, TOUCHPOINTS } from './content';
+import { sendInquiry, Honeypot } from '../utils/inquiry';
+import { EMAIL, HQ, INQUIRY_TYPES, PARTNER_INTRO, TOUCHPOINTS } from './content';
 
 const blank = { name: '', org: '', email: '', type: '', details: '' };
 
@@ -14,8 +15,10 @@ const validate = (f) => {
   return e;
 };
 
+const typeLabel = (f) => (INQUIRY_TYPES.find(([v]) => v === f.type) || [])[1] || 'General inquiry';
+
 const mailtoFor = (f) => {
-  const type = (INQUIRY_TYPES.find(([v]) => v === f.type) || [])[1] || 'General inquiry';
+  const type = typeLabel(f);
   const body = [`Name: ${f.name}`, `Organisation: ${f.org}`, `Work email: ${f.email}`, `Collaboration type: ${type}`, '', f.details].join('\n');
   return `mailto:${EMAIL}?subject=${encodeURIComponent(`${type} — ${f.org}`)}&body=${encodeURIComponent(body)}`;
 };
@@ -24,7 +27,7 @@ function InquiryForm() {
   const { search } = useLocation();
   const [form, setForm] = useState(blank);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | mail
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
   // links such as /contact?type=ux arrive with the dropdown already chosen
   useEffect(() => {
@@ -45,29 +48,24 @@ function InquiryForm() {
     const first = Object.keys(errs)[0];
     if (first) { document.getElementById(`v2-${first}`).focus(); return; }
 
-    if (INQUIRY_ENDPOINT) {
-      setStatus('sending');
-      try {
-        const res = await fetch(INQUIRY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(form) });
-        if (res.ok) { setStatus('sent'); return; }
-      } catch (err) { /* fall through to email */ }
-    }
-    window.location.href = mailtoFor(form);
-    setStatus('mail');
+    const botcheck = e.currentTarget.elements.botcheck.checked;
+    setStatus('sending');
+    const ok = await sendInquiry({
+      subject: `Website inquiry: ${typeLabel(form)} (${form.org})`,
+      name: form.name,
+      email: form.email,
+      Organisation: form.org,
+      'Collaboration type': typeLabel(form),
+      message: form.details.trim() || '(no project details given)',
+      ...(botcheck && { botcheck }),
+    });
+    setStatus(ok ? 'sent' : 'failed');
   };
 
-  if (status === 'sent' || status === 'mail') {
+  if (status === 'sent') {
     return (
       <div className="rd-formcard rd-formcard--done" role="status">
-        {status === 'sent' ? (
-          <p className="rd-body">Thank you for contacting InnoMission. Our team reviews every partnership inquiry personally and will respond within 1–2 business days.</p>
-        ) : (
-          <>
-            <h3 className="rd-h3">One more step</h3>
-            <p className="rd-body">Your email app should open with this inquiry filled in. Press send there and it reaches our team.</p>
-            <p className="rd-body">Nothing opened? Write to <a href={mailtoFor(form)}>{EMAIL}</a>.</p>
-          </>
-        )}
+        <p className="rd-body">Thank you for contacting InnoMission. Our team reviews every partnership inquiry personally and will respond within 1–2 business days.</p>
         <Button variant="outline" onClick={() => { setForm(blank); setStatus('idle'); }}>Start another inquiry</Button>
       </div>
     );
@@ -83,6 +81,7 @@ function InquiryForm() {
 
   return (
     <form className="rd-formcard" onSubmit={submit} noValidate aria-label="Partnership inquiry">
+      <Honeypot />
       {field('name', 'Full Name', { autoComplete: 'name' }, true)}
       {field('org', 'Organization / Institution', { autoComplete: 'organization' }, true)}
       {field('email', 'Work Email Address', { type: 'email', autoComplete: 'email' }, true)}
@@ -100,6 +99,11 @@ function InquiryForm() {
       <button type="submit" className="rd-btn rd-btn--primary rd-btn--block" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Send Inquiry'}
       </button>
+      {status === 'failed' && (
+        <p className="rd-field__error" role="alert">
+          Your inquiry did not send. Please try again, or <a href={mailtoFor(form)}>email it to {EMAIL}</a>.
+        </p>
+      )}
     </form>
   );
 }

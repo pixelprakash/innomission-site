@@ -1,8 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import { CONTACT_INFO, INTEREST_OPTIONS } from '../../utils/constants';
 import { Accent, Button, PageHero, Reveal } from '../ui';
+import { sendInquiry, Honeypot } from '../../utils/inquiry';
 
 const initialForm = { name: '', email: '', org: '', interest: '', message: '' };
+const EMAIL = CONTACT_INFO.find((c) => c.label === 'Email').value;
 
 function validate(form) {
   const errors = {};
@@ -24,7 +26,7 @@ const Field = ({ id, label, required, error, children }) => (
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
   const onChange = useCallback((e) => {
     const { name, value } = e.target;
@@ -32,11 +34,23 @@ export default function Contact() {
     setErrors((er) => { const n = { ...er }; delete n[name]; return n; });
   }, []);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     const errs = validate(form);
     if (Object.keys(errs).length) { setErrors(errs); return; }
-    setSubmitted(true);
+    const botcheck = e.currentTarget.elements.botcheck.checked;
+    const interest = (INTEREST_OPTIONS.find((o) => o.value === form.interest) || {}).label || 'General Inquiry';
+    setStatus('sending');
+    const ok = await sendInquiry({
+      subject: `Website message: ${interest} (${form.name})`,
+      name: form.name,
+      email: form.email,
+      Organisation: form.org || '(not given)',
+      'Area of interest': interest,
+      message: form.message,
+      ...(botcheck && { botcheck }),
+    });
+    setStatus(ok ? 'sent' : 'failed');
   };
 
   const aria = (n) => ({ 'aria-invalid': !!errors[n], 'aria-describedby': errors[n] ? `contact-${n}-error` : undefined });
@@ -63,15 +77,16 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            {submitted ? (
+            {status === 'sent' ? (
               <div className="rd-formcard rd-formcard--done" role="status">
                 <h2 className="rd-h3">Message sent</h2>
                 <p className="rd-body">Thanks for reaching out. We’ll get back to you within 24 hours.</p>
-                <Button variant="outline" onClick={() => { setForm(initialForm); setSubmitted(false); }}>Send another message</Button>
+                <Button variant="outline" onClick={() => { setForm(initialForm); setStatus('idle'); }}>Send another message</Button>
               </div>
             ) : (
               <form className="rd-formcard" onSubmit={onSubmit} noValidate aria-label="Contact form">
                 <h2 className="rd-h3">Send us a message</h2>
+                <Honeypot />
                 <Field id="contact-name" label="Full name" required error={errors.name}>
                   <input id="contact-name" name="name" value={form.name} onChange={onChange} autoComplete="name" required {...aria('name')} />
                 </Field>
@@ -90,7 +105,14 @@ export default function Contact() {
                 <Field id="contact-message" label="Message" required error={errors.message}>
                   <textarea id="contact-message" name="message" rows={5} value={form.message} onChange={onChange} required {...aria('message')} />
                 </Field>
-                <button type="submit" className="rd-btn rd-btn--primary rd-btn--block">Send message</button>
+                <button type="submit" className="rd-btn rd-btn--primary rd-btn--block" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending…' : 'Send message'}
+                </button>
+                {status === 'failed' && (
+                  <p className="rd-field__error" role="alert">
+                    Your message did not send. Please try again, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                  </p>
+                )}
               </form>
             )}
           </Reveal>
