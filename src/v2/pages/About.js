@@ -1,12 +1,21 @@
 import React from 'react';
-import { Accent, ArrowLink } from '../../redesign/ui';
-import { initialsOf } from '../../utils/constants';
+import { Accent, SectionHead } from '../../redesign/ui';
+import { TEAM, initialsOf } from '../../utils/constants';
 import { VennSketch } from '../art';
 import Partner from '../Partner';
-import { ABOUT } from '../content';
+import { ABOUT, ADVISORY_PHOTOS } from '../content';
+
+/* LinkedIn's own blue and "in" mark */
+const LinkedInButton = ({ name, url }) => (
+  <a className="rd-btn v2-linkedin" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Connect on LinkedIn with ${name} (opens in a new tab)`}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+    Connect on LinkedIn
+  </a>
+);
 
 export default function About() {
-  const f = ABOUT.founder;
   return (
     <main id="main-content">
       <section className="v2-head v2-head--statement">
@@ -39,20 +48,25 @@ export default function About() {
         </div>
       </section>
 
-      <section id="team" className="rd-section" aria-labelledby="lead-title">
-        <div className="rd-wrap v2-founder">
-          <div className="v2-founder__portrait">
-            {f.photo ? <img src={f.photo} alt={f.name} /> : <span aria-hidden="true">{initialsOf(f.name)}</span>}
-          </div>
-          <div>
-            <h2 id="lead-title" className="rd-h2">{f.name}</h2>
-            <p className="v2-founder__role">{f.role}</p>
-            <dl className="v2-ruled">
-              {f.credentials.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-            <ArrowLink href={f.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</ArrowLink>
-            <p className="v2-founder__note">{ABOUT.governance}</p>
-          </div>
+      <section id="team" className="rd-section" aria-labelledby="board-title">
+        <div className="rd-wrap">
+          <SectionHead id="board-title" align="center" title={<>Advisory <Accent tone="teal">Board</Accent></>} />
+          <ul className="rd-team v2-board">
+            {TEAM.advisory.map((m) => {
+              const photo = ADVISORY_PHOTOS[m.name] || m.photo;
+              return (
+                <li key={m.name}>
+                  <article className="rd-person">
+                    <div className="rd-avatar" aria-hidden={photo ? undefined : 'true'}>
+                      {photo ? <img src={photo} alt={m.name} loading="lazy" /> : initialsOf(m.name)}
+                    </div>
+                    <h3>{m.name}</h3>
+                    {m.url && <LinkedInButton name={m.name} url={m.url} />}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 

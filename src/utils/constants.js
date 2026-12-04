@@ -261,7 +261,7 @@ export const YOUTUBE_SERIES = [
     title: 'Voices of Innovations',
     desc: 'In-depth conversations with industry experts and thought leaders sharing their innovation journeys, insights, and lessons learned. Discover the stories behind successful innovations and gain valuable perspectives from those who\'ve shaped the future.',
     topics: ['Expert Insights', 'Innovation Case Studies', 'Industry Trends', 'Leadership Lessons'],
-    embedUrl: 'https://www.youtube.com/embed/videoseries?list=PLBOGkjVPZGkWlBFtMYPa2kMmcCr2Pz9gm',
+    embedUrl: 'https://www.youtube.com/embed/videoseries?list=PLBOGkjVPZGkWyOsqkbLT1iak5ml657dOm',
     color: COLORS.electric,
   },
   {

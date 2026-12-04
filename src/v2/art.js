@@ -118,7 +118,7 @@ export const HeritageTrack = () => (
   </Sheet>
 );
 
-/* ── Case study: waste → wonder ── */
+/* ── Upcycling: used by the print brochure ── */
 export const UpcycleSketch = () => (
   <Sheet w={460} h={300} label="Drawing of discarded banners and scrap wood turning into a laptop sleeve and a bench">
     <Block d="M26 70 Q64 52 100 74 Q124 96 108 126 Q70 144 40 124 Q16 100 26 70 Z" c={SAND} />

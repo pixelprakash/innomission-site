@@ -188,20 +188,6 @@ export const TRACKS = [
   },
 ];
 
-export const CASE_STUDY = {
-  title: 'Waste to Wonders',
-  with: 'JNAFAU Research Cell × InnoMission',
-  meta: 'Completed · 48-Hour Online Sprint · Circular Economy',
-  overview:
-    'Co-organized with the JNAFAU Research Cell, Waste to Wonders challenged Fine Arts and Architecture students across India (“Soul + Structure”) to convert Hyderabad’s urban, agricultural, and textile waste into functional, aesthetically compelling prototypes across five innovation tracks.',
-  highlights: [
-    '5 Interdisciplinary Tracks uniting design, engineering, and fine arts.',
-    'Dedicated Seed Grant Pathways for top proof-of-concept student teams.',
-    'Direct Industry Mentoring and rigorous multi-stage jury evaluation.',
-    'Structured alignment with academic R&D frameworks and global circular design showcases.',
-  ],
-};
-
 /* ── Inspire ── */
 export const SERIES = {
   voices: {
@@ -217,6 +203,38 @@ export const SERIES = {
     text: 'On-the-ground conversations with conference chairs, international delegates, and design researchers from ServDes’25 at IIT Hyderabad and allied global forums.',
   },
 };
+
+/* Instagram reels posted as "Voices of Innovations" on @inno_mission */
+export const VOICES_REELS = [
+  { code: 'DTMmKtWEVVd', title: 'Voices of Innovations: Smart Infrastructure, Murali Duddi, IIT Hyderabad' },
+  { code: 'DTQn_ixEtbg', title: 'Voices of Innovations: multi-utility drone fleet, Nikhil, IIT Hyderabad' },
+];
+
+/* home page "Stories from the community": one video from each series, taken
+   from the three playlists on youtube.com/@Inno_mission */
+export const STORIES = [
+  {
+    series: SERIES.voices.name,
+    video: '510KiBoVxx0',
+    playlist: 'PLBOGkjVPZGkWyOsqkbLT1iak5ml657dOm',
+    title: 'Agriculture, Defense & Rescue: The Ultimate Drone Fleet',
+    who: 'Nikhil, Qoptars Startup, IIT Hyderabad',
+  },
+  {
+    series: SERIES.future.name,
+    video: '1k2IklUEA80',
+    playlist: 'PLBOGkjVPZGkWlBFtMYPa2kMmcCr2Pz9gm',
+    title: 'Green Materials & Circular Economy Special',
+    who: 'Interviews at MSME Tech-Connect 2026',
+  },
+  {
+    series: SERIES.conference.name,
+    video: 'j_PDlxxK32g',
+    playlist: 'PLBOGkjVPZGkWnqFmCMeNqxFfvqMlrUJVM',
+    title: 'Design for Participation and Humanity',
+    who: 'Peter Martin at ServDes’25',
+  },
+];
 
 /* ── Collaborate ── */
 export const OFFERINGS = [
@@ -262,21 +280,12 @@ export const ABOUT = {
   mission: 'To build practical bridges between academia, industry, and government by educating and inspiring students, enabling hands-on innovation training, and co-creating scalable solutions to real-world challenges.',
   vision: 'To grow into a trusted global platform for open innovation programs, interactive skill diagnostics, inspiring dialogues, and high-impact cross-sector partnerships.',
   distinction: 'Unlike traditional consulting agencies or isolated academic labs, InnoMission integrates applied fine arts, enterprise human-centered design, and doctoral research rigor—turning complex theoretical ideas into tangible, culturally grounded solutions.',
-  founder: {
-    name: 'Ganesh Kumar Malthurkar',
-    role: 'Founder & Director',
-    linkedin: 'https://www.linkedin.com/in/ganeshmalthurkar/',
-    photo: '/media/founder.webp',
-    credentials: [
-      ['Research', 'PhD Scholar in Art & Design Education at IIT Hyderabad'],
-      ['Industry', 'Enterprise UX Specialist with 20+ years of global experience (Honeywell, Carrier, Infosys, Boeing, Nike)'],
-      ['Patents', '4 utility innovation patents, including 1 US patent grant'],
-      ['Community', 'President of the ADI Hyderabad Chapter (2026–2028)'],
-      ['Academia', 'Board of Studies Member at JNAFAU'],
-      ['Ecosystem', 'Co-Founder & VP of TSAA'],
-    ],
-  },
-  governance: 'An Advisory & Mentor Network section will expand here as institutional mentors from academia, industry, and government are formally onboarded.',
+};
+
+/* photos for the advisory board (names come from TEAM in utils/constants);
+   anyone without one shows their initials */
+export const ADVISORY_PHOTOS = {
+  'Ganesh Kumar Malthurkar': '/media/founder.webp',
 };
 
 /* ── Partner / contact ── */

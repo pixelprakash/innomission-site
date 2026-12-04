@@ -133,11 +133,11 @@ export const PageHero = ({ title, intro, children }) => (
 );
 
 /* Instagram reel (public embed — no login needed for viewers) */
-export const ReelEmbed = ({ code, index = 1 }) => (
+export const ReelEmbed = ({ code, index = 1, title }) => (
   <div className="rd-reel">
     <iframe
       src={`https://www.instagram.com/reel/${code}/embed`}
-      title={`InnoMission Instagram reel ${index}`}
+      title={title || `InnoMission Instagram reel ${index}`}
       loading="lazy"
       scrolling="no"
       allowFullScreen

@@ -1,8 +1,8 @@
 import React from 'react';
 import { Accent, ArrowLink, Button, PartnerLogos } from '../../redesign/ui';
-import { UpcycleSketch } from '../art';
 import Pathways from '../Pathways';
-import { HOME, PARTNERS, CASE_STUDY, QUIZ } from '../content';
+import { SOCIAL_LINKS } from '../../utils/constants';
+import { HOME, PARTNERS, STORIES } from '../content';
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
             <p>{HOME.intro}</p>
             <div className="rd-actions">
               <Button to="/programs">Explore Programs &amp; Quizzes</Button>
-              <Button to="/collaborate" variant="outline">Join Global Challenges</Button>
+              <Button to="/collaborate" variant="outline">Collaborate</Button>
             </div>
           </div>
 
@@ -55,35 +55,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="rd-section rd-section--cream2" aria-labelledby="initiatives-title">
+      <section className="rd-section rd-section--cream2" aria-labelledby="stories-title">
         <div className="rd-wrap">
-          <h2 id="initiatives-title" className="rd-h2">Active &amp; Flagship Initiatives</h2>
-          <div className="v2-initiatives">
-            <article className="v2-feature">
-              <div className="v2-feature__art"><UpcycleSketch /></div>
-              <h3>{CASE_STUDY.title}</h3>
-              <p className="v2-feature__with">{CASE_STUDY.with}</p>
-              <p>A 48-hour circular economy design sprint uniting Fine Arts and Architecture students to transform urban, agricultural, and textile waste into functional prototypes.</p>
-              <ArrowLink to="/challenges#past-impact">Read Impact Case Study</ArrowLink>
-            </article>
-
-            <div className="v2-initiatives__side">
-              <article className="v2-teaser">
-                <h3>Innovation Readiness Diagnostic</h3>
-                <p>A 5-minute interactive assessment for students and teams to benchmark Design Thinking and problem-framing fluency.</p>
-                <div className="v2-teaser__q">
-                  <p>Opening soon. Try a question from our {QUIZ.title.replace('The ', '')}:</p>
-                  <blockquote>“The canteen needs more tables.” What do you check first?</blockquote>
-                  <Button to="/quiz">Start Free Quiz</Button>
-                </div>
-              </article>
-              <article className="v2-teaser v2-teaser--line">
-                <h3>Voices of Innovations &amp; ServDes’25</h3>
-                <p>Unfiltered conversations with global design researchers, educators, and industry leaders.</p>
-                <ArrowLink to="/inspire">Watch Episodes</ArrowLink>
-              </article>
-            </div>
+          <div className="rd-rowhead">
+            <h2 id="stories-title" className="rd-h2">Stories from the <Accent tone="teal">community</Accent></h2>
+            <ArrowLink href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">Follow @inno_mission</ArrowLink>
           </div>
+          <ul className="v2-stories">
+            {STORIES.map((story) => (
+              <li key={story.video}>
+                <div className="rd-video">
+                  <iframe src={`https://www.youtube.com/embed/${story.video}`} title={`${story.series}: ${story.title}`} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                </div>
+                <h3>{story.series}</h3>
+                <p className="v2-stories__title">{story.title}</p>
+                <p className="v2-stories__who">{story.who}</p>
+                <ArrowLink href={`https://www.youtube.com/playlist?list=${story.playlist}`} target="_blank" rel="noopener noreferrer" aria-label={`Watch the series: ${story.series} (opens in a new tab)`}>Watch the series</ArrowLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

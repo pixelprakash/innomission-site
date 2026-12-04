@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Accent, ArrowLink, ReelEmbed } from '../../redesign/ui';
 import { YOUTUBE_SERIES, INSTAGRAM_REELS, SOCIAL_LINKS } from '../../utils/constants';
-import { SERIES } from '../content';
+import { SERIES, VOICES_REELS } from '../content';
 
 const TABS = [
   ['all', 'All Videos'],
@@ -21,6 +21,7 @@ export default function Inspire() {
   const show = (k) => tab === 'all' || tab === k;
   const voices = YOUTUBE_SERIES[0];
   const servdes = YOUTUBE_SERIES[2];
+  const voicesPlaylist = voices.embedUrl.replace('embed/videoseries', 'playlist');
 
   return (
     <main id="main-content">
@@ -46,11 +47,16 @@ export default function Inspire() {
 
       {show('voices') && (
         <section className="v2-series" aria-labelledby="voices-title">
-          <div className="rd-wrap v2-series__row">
-            <h2 id="voices-title" className="rd-h2">{SERIES.voices.name}</h2>
-            <div>
-              <p className="rd-body">{SERIES.voices.text}</p>
-              <ArrowLink href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer">Watch on YouTube</ArrowLink>
+          <div className="rd-wrap">
+            <div className="v2-series__row">
+              <h2 id="voices-title" className="rd-h2">{SERIES.voices.name}</h2>
+              <div>
+                <p className="rd-body">{SERIES.voices.text}</p>
+                <ArrowLink href={voicesPlaylist} target="_blank" rel="noopener noreferrer">Watch the series on YouTube</ArrowLink>
+              </div>
+            </div>
+            <div className="rd-reels v2-reels">
+              {VOICES_REELS.map((r) => <ReelEmbed key={r.code} code={r.code} title={r.title} />)}
             </div>
           </div>
         </section>
