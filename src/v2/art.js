@@ -106,6 +106,52 @@ export const SERIES_ART = {
   ),
 };
 
+/* ── Programs: doodles on the filter notes ── */
+export const PROGRAM_ART = {
+  /* a handful of notes, pinned together */
+  all: () => (
+    <Spot>
+      <Shape d="M8 20 L42 15 L47 49 L13 54 Z" c={TEAL} />
+      <Shape d="M50 11 L85 15 L81 49 L46 45 Z" c={CORAL} />
+      <Shape d="M29 33 L66 32 L67 68 L30 69 Z" c={SAND} />
+      <path d="M38 47 L57 46 M38 57 L50 57" />
+      <circle cx="48" cy="33" r="5" fill={CORAL} />
+    </Spot>
+  ),
+  /* an idea switching on */
+  student: () => (
+    <Spot>
+      <Shape d="M37 49 C36 40 27 37 27 26 C27 12 37 5 48 5 C59 5 69 12 69 26 C69 37 60 40 59 49 Z" c={SAND} />
+      <path d="M40 27 L45 37 L48 29 L51 37 L56 27 M45 37 L45 49 M51 37 L51 49" />
+      <path d="M38 55 L58 54 M39 62 L57 61 M44 69 L52 69" />
+      <path d="M17 26 L7 25 M21 9 L14 3 M79 25 L89 24 M75 8 L82 2 M20 43 L12 49 M76 42 L84 48" />
+    </Spot>
+  ),
+  /* results climbing on a flip chart */
+  executive: () => (
+    <Spot>
+      <Shape d="M11 6 L85 5 L86 53 L12 54 Z" />
+      <Shape d="M22 36 L33 36 L33 46 L22 46 Z" c={TEAL} />
+      <Shape d="M40 28 L51 28 L51 46 L40 46 Z" c={TEAL} />
+      <Shape d="M58 19 L69 19 L69 46 L58 46 Z" c={CORAL} />
+      <path d="M20 27 L40 17 L48 20 L72 10 M65 10 L73 10 L71 17" />
+      <path d="M6 6 L91 5 M30 54 L21 71 M66 54 L76 70 M48 54 L48 66" />
+    </Spot>
+  ),
+  /* a three-minute stopwatch with a question on it */
+  quizzes: () => (
+    <Spot>
+      <path d="M42 3 L54 3 M48 4 L48 12 M70 17 L76 11" />
+      <circle cx="48" cy="42" r="28" fill={PAPER} />
+      <circle className="v2-spot__print" cx="52" cy="45" r="28" fill={CORAL} stroke="none" />
+      <circle cx="48" cy="42" r="21" fill={PAPER} />
+      <circle cx="48" cy="42" r="28" />
+      <path d="M41 36 C41 27 56 27 56 35 C56 41 48 40 48 48" strokeWidth="3" />
+      <circle cx="48" cy="55" r="2" fill={INK} />
+    </Spot>
+  ),
+};
+
 /* ── Collaborate: one small drawing per kind of partner ── */
 export const OFFER_ART = {
   /* an interface being designed */
