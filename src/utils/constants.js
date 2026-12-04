@@ -28,7 +28,8 @@ export const NAV_ITEMS = [
 ];
 
 /* Partner logos, keyed by the names below. Sources: iith.ac.in, t-hub.co, the
-   JNAFAU emblem on Wikipedia; TSAA and MiNDI logos supplied by the team.
+   JNAFAU emblem on Wikipedia; TSAA, MiNDI and Creativee Community logos supplied
+   by the team (the last arrived in white and is recoloured to the site's ink).
    A name without an entry is shown as text. */
 export const PARTNER_LOGOS = {
   'IIT Hyderabad': { src: '/logos/iit-hyderabad.png', width: 640, height: 190, display: 62 },
@@ -36,6 +37,7 @@ export const PARTNER_LOGOS = {
   'T-Hub': { src: '/logos/t-hub.svg', width: 86, height: 72, display: 62 },
   'TSAA': { src: '/logos/tsaa.webp', width: 640, height: 280, display: 84 },
   'MiNDI Productions': { src: '/logos/mindi-productions.png', width: 453, height: 229, display: 62 },
+  'Creativee Community': { src: '/logos/creativee-community.png', width: 506, height: 182, display: 54 },
 };
 
 export const TRUST_PARTNERS = [
@@ -44,6 +46,7 @@ export const TRUST_PARTNERS = [
   'TSAA',
   'JNAFAU',
   'MiNDI Productions',
+  'Creativee Community',
 ];
 
 export const SERVICES = [

@@ -16,7 +16,7 @@ export default function Home() {
             <p>{HOME.intro}</p>
             <div className="rd-actions">
               <Button to="/programs">Explore Programs &amp; Quizzes</Button>
-              <Button to="/challenges" variant="outline">Join Global Challenges</Button>
+              <Button to="/collaborate" variant="outline">Join Global Challenges</Button>
             </div>
           </div>
 

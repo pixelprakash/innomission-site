@@ -44,7 +44,7 @@ export const FOOTER_COLUMNS = [
   },
 ];
 
-export const PARTNERS = ['IIT Hyderabad', 'JNAFAU', 'T-Hub', 'TSAA', 'MiNDI Productions'];
+export const PARTNERS = ['IIT Hyderabad', 'JNAFAU', 'T-Hub', 'TSAA', 'MiNDI Productions', 'Creativee Community'];
 
 /* ── Home ── */
 export const HOME = {

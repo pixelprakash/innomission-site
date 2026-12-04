@@ -286,11 +286,6 @@ html[data-design='v2'] body { background: #fff9f3; }
   .v2-insight { padding: 28px; }
 }
 
-/* the heading sits beside the partner logos only once all the logos fit on one line */
-@media (min-width: 1160px) {
-  .v2-partners__in { grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 40px; }
-}
-
 @media (min-width: 861px) {
   .v2-header__cta { display: inline-flex; }
   .v2-head { padding: 52px 0 56px; }
