@@ -48,7 +48,7 @@ export const PARTNERS = ['IIT Hyderabad', 'JNAFAU', 'T-Hub', 'TSAA', 'MiNDI Prod
 
 /* ── Home ── */
 export const HOME = {
-  title: ['Bridging Academia, Industry & Government for', 'Global Innovation'],
+  title: ['Bridging Academia, Industry & Government for', 'Innovation'],
   intro:
     'A global platform for applied innovation programs, interactive readiness quizzes, inspiration videos, and open challenges—equipping students, enterprises, and public institutions to turn bold ideas into scalable impact.',
   pillarsTitle: ['One Platform.', 'Three Stages of Impact.'],
