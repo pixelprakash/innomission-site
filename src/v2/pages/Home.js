@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Accent, ArrowLink, Button, PartnerLogos } from '../../redesign/ui';
-import { HelixSketch, UpcycleSketch } from '../art';
+import { UpcycleSketch } from '../art';
+import Pathways from '../Pathways';
 import { HOME, PARTNERS, CASE_STUDY, QUIZ } from '../content';
 
 export default function Home() {
@@ -89,19 +89,8 @@ export default function Home() {
 
       <section className="rd-section" aria-labelledby="pathways-title">
         <div className="rd-wrap">
-          <div className="v2-pathhead">
-            <h2 id="pathways-title" className="rd-h2">Find Your <Accent>Pathway</Accent></h2>
-            <div className="v2-pathhead__art"><HelixSketch /></div>
-          </div>
-          <div className="v2-columns">
-            {HOME.pathways.map((p) => (
-              <article key={p.title}>
-                <h3><Link to={p.to}>{p.title}</Link></h3>
-                <p>{p.text}</p>
-                <ArrowLink to={p.to}>{p.action}</ArrowLink>
-              </article>
-            ))}
-          </div>
+          <h2 id="pathways-title" className="rd-h2">Find Your <Accent>Pathway</Accent></h2>
+          <Pathways />
         </div>
       </section>
     </main>

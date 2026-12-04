@@ -1,0 +1,115 @@
+.living-logo {
+  display: block;
+  width: auto;
+  height: 52px;
+  aspect-ratio: 744 / 328;
+  overflow: visible;
+  color: #000;
+  fill: currentColor;
+}
+
+/* every moving part turns around a point given in logo coordinates */
+.living-logo :is(.ll-in, .ll-arm, .ll-wave, .ll-gaze, .ll-head, .ll-friend, .ll-walk, .ll-friend__body, .ll-friend__head, .ll-pal, .ll-clasp, .ll-spark, .ll-person) { transform-box: view-box; }
+
+.ll-in--legs  { transform-origin: 343.5px 178px; }
+.ll-in--torso { transform-origin: 343.6px 150px; }
+.ll-arm--left  { transform-origin: 286.8px 62px; }
+.ll-arm--right, .ll-wave { transform-origin: 400.2px 62px; }
+.ll-head { transform-origin: 344.5px 50px; }
+.ll-friend__body { transform-origin: 343.5px 178px; }
+
+.ll-gaze { transition: transform 0.18s ease-out; }
+.ll-arm, .ll-head { transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1), fill 0.35s ease; }
+
+/* companions wait, hidden, behind the person */
+.ll-friend { opacity: 0; transition: transform 0.5s ease, opacity 0.25s ease; }
+.ll-friend__body { transform: scale(0.66); }
+.ll-friend--left  { fill: #e0553d; }
+.ll-friend--right { fill: #1a8870; }
+
+.ll-bridge path { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.25s ease, opacity 0.2s ease; }
+.ll-bridge--left  { stroke: #e0553d; }
+.ll-bridge--right { stroke: #1a8870; }
+
+/* ── hello: a wave ── */
+.living-logo:is(.is-on, .is-hello) .ll-wave { animation: ll-wave 1.2s ease-in-out; }
+.living-logo.is-hello .ll-head { fill: #e0553d; }
+
+/* ── together: nod, companions walk in, hands meet, bridge draws ── */
+.living-logo.is-on .ll-arm--left  { transform: rotate(32deg); transition-delay: 0.45s; }
+.living-logo.is-on .ll-arm--right { transform: rotate(-32deg); transition-delay: 0.7s; }
+.living-logo.is-on .ll-head { transform: translateY(1px) scale(1.08); fill: #e0553d; }
+.living-logo.is-on .ll-friend { opacity: 1; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) 0.1s, opacity 0.25s ease 0.1s; }
+.living-logo.is-on .ll-friend--left  { transform: translateX(-165px); }
+.living-logo.is-on .ll-friend--right { transform: translateX(165px); transition-delay: 0.22s, 0.22s; }
+.living-logo.is-on .ll-friend--left .ll-walk  { animation: ll-walk 0.7s linear 0.1s; }
+.living-logo.is-on .ll-friend--right .ll-walk { animation: ll-walk 0.7s linear 0.22s; }
+.living-logo.is-on .ll-bridge path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.6s ease 0.85s, opacity 0.1s linear 0.85s; }
+
+/* companions take a hand, look toward the centre, and cheer */
+.ll-pal--l { transform-origin: 286.8px 62px; }
+.ll-pal--r { transform-origin: 400.2px 62px; }
+.ll-pal, .ll-friend__head { transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.living-logo.is-on .ll-friend--left .ll-pal--hold  { transform: rotate(-8deg); transition-delay: 0.6s; }
+.living-logo.is-on .ll-friend--right .ll-pal--hold { transform: rotate(8deg); transition-delay: 0.85s; }
+.living-logo.is-on .ll-friend--left .ll-friend__head  { transform: translateX(6px); transition-delay: 0.7s; }
+.living-logo.is-on .ll-friend--right .ll-friend__head { transform: translateX(-6px); transition-delay: 0.85s; }
+.living-logo.is-on .ll-friend--left .ll-pal--cheer  { transform: rotate(138deg); transition-delay: 1.15s; }
+.living-logo.is-on .ll-friend--right .ll-pal--cheer { transform: rotate(-138deg); transition-delay: 1.25s; }
+
+.ll-clasp { opacity: 0; transform: scale(0); transition: transform 0.3s cubic-bezier(0.34, 2.2, 0.5, 1), opacity 0.15s ease; }
+.ll-clasp--left  { fill: #e0553d; transform-origin: 224.5px 161px; }
+.ll-clasp--right { fill: #1a8870; transform-origin: 463px 161px; }
+.living-logo.is-on .ll-clasp { opacity: 1; transform: scale(1); }
+.living-logo.is-on .ll-clasp--left  { transition-delay: 0.8s; }
+.living-logo.is-on .ll-clasp--right { transition-delay: 0.95s; }
+
+/* the spark */
+.ll-spark { opacity: 0; transform: scale(0.2); transform-origin: 344.5px 4px; fill: none; stroke: #e8961f; stroke-width: 7; stroke-linecap: round; transition: opacity 0.15s ease, transform 0.2s ease; }
+.living-logo.is-on .ll-spark { opacity: 1; transform: scale(1); transition: opacity 0.1s linear 1.4s, transform 0.45s cubic-bezier(0.34, 2.6, 0.5, 1) 1.4s; }
+
+/* click: all three jump */
+.living-logo.is-cheer .ll-person { animation: ll-jump 0.6s ease-out; }
+.living-logo.is-cheer .ll-friend .ll-walk { animation: ll-jump 0.6s ease-out 0.08s; }
+
+/* pressing it: a small, warm squeeze */
+a:active .living-logo .ll-person { transform: translateY(4px); }
+
+/* ── arrival: the person stands up (once, under 1.5s) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .ll-in--legs  { animation: ll-grow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s both; }
+  .ll-in--torso { animation: ll-grow 0.5s cubic-bezier(0.34, 1.5, 0.5, 1) 0.35s both; }
+  .ll-in--arms  { animation: ll-fade 0.4s ease 0.65s both; }
+  .ll-in--head  { animation: ll-drop 0.6s cubic-bezier(0.34, 1.6, 0.5, 1) 0.8s both; }
+}
+@keyframes ll-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes ll-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ll-drop { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: none; } }
+@keyframes ll-wave {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-122deg); }
+  40% { transform: rotate(-92deg); }
+  58% { transform: rotate(-126deg); }
+  76% { transform: rotate(-94deg); }
+}
+@keyframes ll-jump {
+  0%, 100% { transform: translateY(0); }
+  18% { transform: translateY(5px); }
+  50% { transform: translateY(-24px); }
+  82% { transform: translateY(2px); }
+}
+@keyframes ll-walk {
+  0%, 100% { transform: translateY(0); }
+  17% { transform: translateY(-11px); }
+  34% { transform: translateY(0); }
+  51% { transform: translateY(-9px); }
+  68% { transform: translateY(0); }
+  84% { transform: translateY(-5px); }
+}
+
+/* people who ask for less motion get the still logo */
+@media (prefers-reduced-motion: reduce) {
+  .living-logo * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 860px) { .living-logo { height: 44px; } }

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useScrolled } from '../hooks';
 import { RD_NAV, SEARCH_INDEX } from './data';
 import { ArrowLink, Chevron } from './ui';
+import LivingLogo from '../components/LivingLogo';
 
 /* ── Search overlay ── */
 function SearchOverlay({ open, onClose }) {
@@ -103,7 +104,7 @@ export default function Header() {
     <header className={`rd-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="rd-header__bar">
         <Link to="/" className="rd-logo" aria-label="InnoMission — home">
-          <img src="/logo.png" alt="InnoMission" />
+          <LivingLogo />
         </Link>
 
         <nav className="rd-nav" aria-label="Main" ref={navRef} onMouseLeave={hoverClose}>

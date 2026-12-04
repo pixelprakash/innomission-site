@@ -46,24 +46,6 @@ const Person = ({ x, y, c = CORAL, s = 1, arm = 'down' }) => (
   </g>
 );
 
-/* ── Home: three institutions, one braid ── */
-export const HelixSketch = () => (
-  <Sheet w={420} h={300} label="Hand-drawn diagram of academia, industry and government linked in a loop">
-    <circle cx="150" cy="116" r="82" fill={CORAL} fillOpacity="0.18" stroke="none" />
-    <circle cx="270" cy="116" r="82" fill={TEAL} fillOpacity="0.2" stroke="none" />
-    <circle cx="212" cy="196" r="82" fill={SAND} fillOpacity="0.55" stroke="none" />
-    <circle cx="148" cy="112" r="82" />
-    <circle cx="268" cy="112" r="82" />
-    <circle cx="208" cy="192" r="82" />
-    <g stroke="none" fill={INK} fontSize="21" fontFamily="var(--rd-sans)" textAnchor="middle">
-      <text x="112" y="90">Academia</text>
-      <text x="306" y="90">Industry</text>
-      <text x="208" y="238">Government</text>
-      <text x="208" y="146" fontFamily="var(--rd-serif)" fontSize="23">together</text>
-    </g>
-  </Sheet>
-);
-
 /* ── Programs: a prototyping table ── */
 export const PrototypeSketch = () => (
   <Sheet label="Two people building a cardboard prototype at a table with sticky notes">
