@@ -2,11 +2,18 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Nav, Footer, SkipLink } from './components';
 import { COLORS } from './utils/constants';
-import { DesignProvider, useDesign } from './design/DesignContext';
+import { DesignProvider, useDesign, DESIGNS } from './design/DesignContext';
 import DesignSwitch from './design/DesignSwitch';
 
 /* Redesign is code-split so visitors on the current design never download it */
 const RedesignApp = lazy(() => import('./redesign/RedesignApp'));
+const V2App = lazy(() => import('./v2/V2App'));
+
+/* pages that only exist in v2 → nearest equivalent in the other versions */
+const V2_ONLY = {
+  current: { '/challenges': '/programs', '/inspire': '/blogs', '/collaborate': '/services', '/quiz': '/programs' },
+  redesign: { '/challenges': '/programs', '/inspire': '/insights', '/collaborate': '/services', '/quiz': '/programs' },
+};
 
 /* ── Lazy-loaded pages (code splitting) ── */
 const HomePage = lazy(() => import('./pages/Home'));
@@ -77,6 +84,7 @@ function CurrentSite() {
           <Route path="/blogs" element={<BlogsPage />} />
           {/* the redesign calls this page /insights; keep switching between variants seamless */}
           <Route path="/insights" element={<Navigate to="/blogs" replace />} />
+          {Object.entries(V2_ONLY.current).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </Suspense>
@@ -87,16 +95,19 @@ function CurrentSite() {
 
 /* ── App: picks the design variant (A/B) ── */
 function DesignRouter() {
-  const { isRedesign, showSwitch } = useDesign();
+  const { design, showSwitch } = useDesign();
+  const { pathname } = useLocation();
+
+  let view;
+  if (design === DESIGNS.V2) view = <V2App />;
+  else if (design === DESIGNS.REDESIGN) {
+    const redirect = V2_ONLY.redesign[pathname];
+    view = redirect ? <Navigate to={redirect} replace /> : <RedesignApp />;
+  } else view = <CurrentSite />;
+
   return (
     <>
-      {isRedesign ? (
-        <Suspense fallback={<PageLoader />}>
-          <RedesignApp />
-        </Suspense>
-      ) : (
-        <CurrentSite />
-      )}
+      <Suspense fallback={<PageLoader />}>{view}</Suspense>
       {showSwitch && <DesignSwitch />}
     </>
   );

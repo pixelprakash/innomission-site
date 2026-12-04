@@ -27,11 +27,20 @@ export const NAV_ITEMS = [
   { id: 'contact', label: 'Contact', path: '/contact' },
 ];
 
+/* Partner logos, keyed by the names below. Sources: iith.ac.in, t-hub.co and the
+   JNAFAU emblem on Wikipedia. A name without an entry is shown as text
+   (add TSAA here once you have its logo file in /public/logos). */
+export const PARTNER_LOGOS = {
+  'IIT Hyderabad': { src: '/logos/iit-hyderabad.png', width: 640, height: 190, display: 62 },
+  'JNAFAU': { src: '/logos/jnafau.png', width: 125, height: 170, display: 84 },
+  'T-Hub': { src: '/logos/t-hub.svg', width: 86, height: 72, display: 62 },
+};
+
 export const TRUST_PARTNERS = [
   'IIT Hyderabad',
   'T-Hub',
   'TSAA',
-  'JNAFU',
+  'JNAFAU',
 ];
 
 export const SERVICES = [

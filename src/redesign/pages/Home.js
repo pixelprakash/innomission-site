@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { SERVICES, PROGRAMS, TRUST_PARTNERS, YOUTUBE_SERIES, INSTAGRAM_REELS, SOCIAL_LINKS } from '../../utils/constants';
 import { slug } from '../data';
-import { Accent, ArrowLink, Button, Media, ReelEmbed, Reveal, SectionHead, Swirl } from '../ui';
+import { Accent, ArrowLink, Button, Media, PartnerLogos, ReelEmbed, Reveal, SectionHead, Swirl } from '../ui';
 import HeroArt from '../HeroArt';
 
 const PILLARS = [
@@ -172,9 +172,7 @@ export default function Home() {
               Our programs show you and other bold leaders how to build a <Accent>stronger</Accent> innovation culture.
             </h2>
           </Reveal>
-          <ul className="rd-partners" aria-label="Institutions we work with">
-            {TRUST_PARTNERS.map((t) => <li key={t}>{t}</li>)}
-          </ul>
+          <PartnerLogos names={TRUST_PARTNERS} label="Institutions we work with" />
         </div>
       </section>
 

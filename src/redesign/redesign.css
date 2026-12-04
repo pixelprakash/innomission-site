@@ -6,7 +6,7 @@
    large rounded media, flowing line-art, mega-menu navigation.
    ═══════════════════════════════════════════════════════════════ */
 
-html[data-design='redesign'] body { background: #fff9f3; }
+html[data-design='redesign'] body, html[data-design='v2'] body { background: #fff9f3; }
 
 .rd {
   --rd-bg: #fff9f3;
@@ -355,6 +355,12 @@ html[data-ab='on'] .rd-footer { padding-bottom: calc(88px + env(safe-area-inset-
 .rd-person h4 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
 .rd-person .rd-btn { width: 100%; margin-top: auto; }
 
+/* partner logos (v1 and v2) */
+.rd-logos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: center; justify-items: center; margin-top: 32px; }
+.rd-logos img { display: block; max-width: 100%; object-fit: contain; }
+.rd-logos span { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.01em; color: var(--rd-ink); }
+.rd-logos--left { justify-items: start; }
+
 /* ═════════ MOBILE-FIRST BREAKPOINTS ═════════
    Base styles above are the phone layout. Everything below only
    adds to it as the screen grows:  561 · 601 · 861 · 1101 px     */
@@ -379,6 +385,8 @@ html[data-ab='on'] .rd-footer { padding-bottom: calc(88px + env(safe-area-inset-
   .rd-rowhead { margin-bottom: 40px; }
   .rd-menubtn { padding: 0 20px; }
   .rd-card { padding: 28px; }
+  .rd-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 64px; }
+  .rd-logos--left { justify-content: flex-start; }
   .rd-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd-group { padding: 26px; }
   .rd-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }

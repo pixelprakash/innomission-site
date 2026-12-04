@@ -1,0 +1,293 @@
+import React, { useId } from 'react';
+
+/* ═══════════════════════════════════════════════════════════════
+   Hand-drawn line art for v2.
+   One ink line, flat colour printed slightly off-register, and a
+   gentle wobble so nothing looks machine-perfect. No gradients.
+   ═══════════════════════════════════════════════════════════════ */
+
+const INK = '#27102a';
+const CORAL = '#ec6b56';
+const TEAL = '#2aa58c';
+const SAND = '#f2d7a6';
+const PAPER = '#fff9f3';
+
+function Sheet({ w = 400, h = 300, label, children, className = '', wobble = 2.2 }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg className={`v2-art ${className}`} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} focusable="false">
+      <filter id={id} x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale={wobble} />
+      </filter>
+      <g filter={`url(#${id})`} stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        {children}
+      </g>
+    </svg>
+  );
+}
+
+/* flat colour block, nudged off its outline like a two-colour print */
+const Fill = ({ d, c, dx = 5, dy = 4 }) => <path d={d} fill={c} stroke="none" transform={`translate(${dx} ${dy})`} />;
+const Ink = ({ d, ...p }) => <path d={d} {...p} />;
+const Block = ({ d, c = SAND }) => (<><Fill d={d} c={c} /><Ink d={d} /></>);
+
+const Person = ({ x, y, c = CORAL, s = 1, arm = 'down' }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Fill d="M-17 62 Q-18 22 0 22 Q18 22 17 62 Z" c={c} />
+    <circle cx="0" cy="8" r="12" fill={PAPER} />
+    <path d="M-11 4 Q-6 -8 8 -4 Q13 -1 12 6" />
+    <path d="M-17 62 Q-18 22 0 22 Q18 22 17 62" />
+    <path d="M-8 62 L-10 92 M8 62 L11 92" />
+    {arm === 'down' && <path d="M-13 32 L-23 56 M13 32 L23 56" />}
+    {arm === 'point' && <path d="M-13 32 L-23 56 M13 31 L36 22" />}
+    {arm === 'up' && <path d="M-13 31 L-28 12 M13 31 L28 12" />}
+    {arm === 'hold' && <path d="M-13 34 L0 48 L13 34" />}
+  </g>
+);
+
+/* ── Home: three institutions, one braid ── */
+export const HelixSketch = () => (
+  <Sheet w={420} h={300} label="Hand-drawn diagram of academia, industry and government linked in a loop">
+    <circle cx="150" cy="116" r="82" fill={CORAL} fillOpacity="0.18" stroke="none" />
+    <circle cx="270" cy="116" r="82" fill={TEAL} fillOpacity="0.2" stroke="none" />
+    <circle cx="212" cy="196" r="82" fill={SAND} fillOpacity="0.55" stroke="none" />
+    <circle cx="148" cy="112" r="82" />
+    <circle cx="268" cy="112" r="82" />
+    <circle cx="208" cy="192" r="82" />
+    <g stroke="none" fill={INK} fontSize="21" fontFamily="var(--rd-sans)" textAnchor="middle">
+      <text x="112" y="90">Academia</text>
+      <text x="306" y="90">Industry</text>
+      <text x="208" y="238">Government</text>
+      <text x="208" y="146" fontFamily="var(--rd-serif)" fontSize="23">together</text>
+    </g>
+  </Sheet>
+);
+
+/* ── Programs: a prototyping table ── */
+export const PrototypeSketch = () => (
+  <Sheet label="Two people building a cardboard prototype at a table with sticky notes">
+    <Block d="M36 40 L190 34 L194 130 L40 136 Z" c="#fff" />
+    <Block d="M52 52 L86 50 L88 82 L54 84 Z" c={SAND} />
+    <Block d="M98 56 L132 54 L134 86 L100 88 Z" c={CORAL} />
+    <Block d="M144 50 L178 48 L180 80 L146 82 Z" c={TEAL} />
+    <path d="M58 104 L150 100 M58 116 L120 114" />
+    <Person x={86} y={136} c={TEAL} arm="point" />
+    <Person x={318} y={132} c={CORAL} arm="hold" />
+    <Block d="M60 214 L344 208 L352 226 L52 232 Z" />
+    <path d="M78 232 L68 286 M326 228 L340 282" />
+    <Block d="M164 164 L224 158 L228 208 L168 212 Z" />
+    <Block d="M164 164 L184 144 L244 138 L224 158 Z" />
+    <Block d="M224 158 L244 138 L248 188 L228 208 Z" c="#e9c58a" />
+    <path d="M182 176 L210 174 M182 188 L200 187" />
+    <path d="M250 210 L286 190 M262 212 L290 204" />
+  </Sheet>
+);
+
+/* ── Challenges: a world, stitched ── */
+export const GlobeSketch = () => (
+  <Sheet label="Line drawing of a globe with project teams connected across it">
+    <circle cx="206" cy="154" r="118" fill={TEAL} fillOpacity="0.16" stroke="none" />
+    <circle cx="200" cy="150" r="118" />
+    <path d="M82 150 L318 150 M96 96 Q200 124 304 96 M96 204 Q200 176 304 204" />
+    <path d="M200 32 Q120 150 200 268 M200 32 Q280 150 200 268 M200 32 L200 268" />
+    <path d="M110 96 Q180 20 262 100 Q300 150 252 212 Q190 262 130 200 Z" strokeDasharray="3 9" stroke={CORAL} strokeWidth="3" />
+    {[[110, 96, CORAL], [262, 100, SAND], [252, 212, CORAL], [130, 200, SAND]].map(([x, y, c]) => (
+      <g key={`${x}-${y}`}>
+        <circle cx={x + 3} cy={y + 3} r="13" fill={c} stroke="none" />
+        <circle cx={x} cy={y} r="13" />
+        <path d={`M${x - 4} ${y} L${x + 4} ${y} M${x} ${y - 4} L${x} ${y + 4}`} />
+      </g>
+    ))}
+  </Sheet>
+);
+
+/* ── Challenge tracks ── */
+export const CityTrack = () => (
+  <Sheet h={240} label="Drawing of modular housing, a water tank and trees">
+    <path d="M20 208 L382 204" />
+    <Block d="M40 130 L112 128 L114 206 L42 208 Z" c={CORAL} />
+    <Block d="M112 156 L172 154 L174 205 L114 206 Z" />
+    <Block d="M60 90 L130 88 L131 128 L62 130 Z" c="#fff" />
+    <path d="M56 148 L72 148 M86 146 L100 146 M56 172 L72 172 M86 170 L100 170 M76 104 L94 104 M106 103 L118 103 M130 172 L156 171" />
+    <Block d="M208 84 Q240 66 272 82 L272 132 Q240 146 208 134 Z" c={TEAL} />
+    <path d="M208 84 Q240 100 272 82 M220 142 L214 206 M260 140 L268 204 M240 146 L240 205" />
+    <circle cx="322" cy="140" r="30" fill={TEAL} fillOpacity="0.35" />
+    <path d="M322 170 L322 204 M322 150 L310 138 M322 160 L336 144" />
+    <path d="M196 40 q10 -14 22 0 q12 -10 20 2 q14 -2 12 12 l-56 2 q-8 -12 2 -16 Z" />
+  </Sheet>
+);
+
+export const HeritageTrack = () => (
+  <Sheet h={240} label="Drawing of an arched heritage doorway beside a tablet showing two scripts">
+    <path d="M20 208 L382 204" />
+    <Block d="M44 206 L46 96 Q104 20 164 94 L166 204 Z" />
+    <path d="M70 205 L71 108 Q105 62 140 106 L141 204" />
+    <path d="M104 40 L104 24 M60 96 L48 90 M150 94 L162 86" />
+    <Block d="M206 64 L350 60 L356 188 L210 194 Z" c="#fff" />
+    <g stroke="none" fill={INK} fontFamily="var(--rd-sans)">
+      <text x="228" y="106" fontSize="30">అ ఆ</text>
+      <text x="288" y="150" fontSize="30">Aa</text>
+    </g>
+    <path d="M228 122 L300 120 M228 166 L276 165" />
+    <path d="M262 190 L258 206 M300 189 L304 205" />
+    <circle cx="352" cy="46" r="20" fill={CORAL} />
+    <path d="M345 46 q7 -10 14 0 M345 52 q7 6 14 0" stroke={PAPER} />
+  </Sheet>
+);
+
+/* ── Case study: waste → wonder ── */
+export const UpcycleSketch = () => (
+  <Sheet w={460} h={300} label="Drawing of discarded banners and scrap wood turning into a laptop sleeve and a bench">
+    <Block d="M26 70 Q64 52 100 74 Q124 96 108 126 Q70 144 40 124 Q16 100 26 70 Z" c={SAND} />
+    <path d="M40 84 L96 112 M56 70 L112 100 M34 108 L70 130" />
+    <Block d="M30 188 L140 150 L148 166 L38 204 Z" c="#e9c58a" />
+    <Block d="M36 232 L146 214 L150 232 L40 250 Z" c="#e9c58a" />
+    <path d="M70 190 L74 192 M60 236 L64 237 M120 224 L123 224" />
+    <path d="M168 150 Q222 96 270 148" stroke={CORAL} strokeWidth="3.5" strokeDasharray="4 10" />
+    <path d="M256 140 L272 152 L254 158" stroke={CORAL} strokeWidth="3.5" />
+    <Block d="M300 44 L418 36 L424 118 L306 126 Z" c={CORAL} />
+    <path d="M300 62 L420 55 M330 62 Q362 92 394 59" />
+    <circle cx="362" cy="86" r="5" fill={PAPER} />
+    <Block d="M286 188 L430 182 L436 200 L292 206 Z" c={TEAL} />
+    <path d="M298 206 L292 262 M416 200 L426 256 M298 236 L420 230 M298 188 L292 150 M414 183 L420 146 M292 160 L418 154" />
+  </Sheet>
+);
+
+/* ── About: three disciplines overlapping ── */
+export const VennSketch = () => (
+  <Sheet w={420} h={330} label="Three overlapping circles: applied fine arts, human-centred design and doctoral research">
+    <circle cx="160" cy="126" r="96" fill={CORAL} fillOpacity="0.22" stroke="none" />
+    <circle cx="268" cy="126" r="96" fill={TEAL} fillOpacity="0.22" stroke="none" />
+    <circle cx="214" cy="214" r="96" fill={SAND} fillOpacity="0.6" stroke="none" />
+    <circle cx="156" cy="122" r="96" />
+    <circle cx="264" cy="122" r="96" />
+    <circle cx="210" cy="210" r="96" />
+    <g stroke="none" fill={INK} fontSize="15.5" fontFamily="var(--rd-sans)" textAnchor="middle">
+      <text x="114" y="96">Applied</text><text x="114" y="116">fine arts</text>
+      <text x="298" y="88" fontSize="14">Human-</text><text x="298" y="106" fontSize="14">centred design</text>
+      <text x="210" y="262">Doctoral</text><text x="210" y="282">research</text>
+    </g>
+    <path d="M200 156 q10 -12 20 0 q-2 16 -10 20 q-8 -4 -10 -20 Z" fill={CORAL} />
+  </Sheet>
+);
+
+/* ═════════ QUIZ SCENES (16:9) ═════════ */
+const Quiz = ({ label, children }) => <Sheet w={480} h={270} label={label} className="v2-art--scene">{children}</Sheet>;
+
+const Canteen = ({ label }) => (
+  <Quiz label={label}>
+    <path d="M14 244 L466 240" />
+    {/* cashier stands behind the counter */}
+    <Person x={388} y={56} c={TEAL} s={0.9} arm="up" />
+    <Block d="M318 112 L458 108 L460 244 L320 246 Z" />
+    <Block d="M308 98 L466 92 L468 112 L310 118 Z" c={CORAL} />
+    <Block d="M340 140 L372 139 L373 170 L341 171 Z" c="#fff" />
+    <path d="M346 147 h8 v8 h-8 Z M360 147 h6 v6 h-6 Z M347 161 h7 M360 162 h6" />
+    <circle cx="420" cy="158" r="12" fill={SAND} />
+    <Person x={276} y={142} c={CORAL} arm="point" />
+    <Person x={226} y={146} c={SAND} />
+    <Person x={180} y={140} c={TEAL} arm="hold" />
+    <Person x={132} y={148} c={CORAL} s={0.95} />
+    <Person x={54} y={146} c={SAND} arm="down" />
+    <path d="M30 170 L12 176 M34 190 L14 196" />
+    <circle cx="86" cy="60" r="34" fill="#fff" />
+    <path d="M86 60 L86 40 M86 60 L102 66" />
+    <g stroke="none" fill={INK} fontFamily="var(--rd-sans)" fontSize="16"><text x="130" y="66">1:15 PM</text></g>
+  </Quiz>
+);
+
+const QrVsLocker = ({ label }) => (
+  <Quiz label={label}>
+    <path d="M240 20 L240 252" strokeDasharray="5 8" />
+    <Block d="M56 42 L170 38 L174 226 L60 230 Z" c="#cfc4d1" />
+    <path d="M56 102 L171 98 M58 164 L173 160 M114 40 L117 228" />
+    <circle cx="94" cy="132" r="14" fill="#fff" />
+    <path d="M88 132 q6 -9 12 0 M91 137 q3 -6 6 0" />
+    <circle cx="146" cy="72" r="4" fill={CORAL} /><circle cx="146" cy="196" r="4" fill={CORAL} />
+    <Block d="M284 150 L430 146 L436 204 L290 208 Z" c={TEAL} />
+    <circle cx="312" cy="220" r="20" fill="#fff" /><circle cx="410" cy="217" r="20" fill="#fff" />
+    <Block d="M272 100 Q358 52 450 96 L448 108 Q358 90 274 112 Z" c={CORAL} />
+    <path d="M290 108 L292 150 M428 104 L428 146" />
+    <Block d="M330 156 L382 154 L384 198 L332 200 Z" c="#fff" />
+    <g fill={INK} stroke="none">
+      <path d="M338 162 h12 v12 h-12 Z M364 161 h12 v12 h-12 Z M339 182 h12 v12 h-12 Z M356 178 h6 v6 h-6 Z M366 184 h10 v8 h-10 Z" />
+    </g>
+    <g stroke="none" fill={INK} fontFamily="var(--rd-sans)" fontSize="17" textAnchor="middle">
+      <text x="116" y="256">₹15,000</text><text x="362" y="256">₹50</text>
+    </g>
+  </Quiz>
+);
+
+const Cardboard = ({ label }) => (
+  <Quiz label={label}>
+    <path d="M14 236 Q120 222 240 234 Q360 246 466 230" />
+    <path d="M30 238 l5 -14 l5 14 M420 236 l5 -14 l5 14 M446 238 l4 -10 l4 10" stroke={TEAL} />
+    <Person x={78} y={112} c={CORAL} arm="point" />
+    <Person x={150} y={126} c={TEAL} s={0.92} arm="hold" />
+    <Person x={332} y={124} c={SAND} s={0.92} arm="point" />
+    <Person x={402} y={110} c={CORAL} arm="hold" />
+    <Block d="M200 168 L278 160 L282 226 L204 232 Z" />
+    <Block d="M200 168 L222 150 L300 142 L278 160 Z" />
+    <Block d="M278 160 L300 142 L304 206 L282 226 Z" c="#e9c58a" />
+    <path d="M186 150 L202 120 L258 114 L244 144" />
+    <Block d="M214 62 L246 58 L250 90 L218 94 Z" c={CORAL} />
+    <Block d="M256 50 L288 48 L290 80 L258 82 Z" c={SAND} />
+    <Block d="M298 66 L328 64 L330 94 L300 96 Z" c={TEAL} />
+  </Quiz>
+);
+
+const Tester = ({ label }) => (
+  <Quiz label={label}>
+    <path d="M14 246 L466 242" />
+    <Person x={92} y={92} c={TEAL} s={1.6} arm="point" />
+    <Person x={388} y={92} c={CORAL} s={1.6} />
+    <Block d="M198 56 L292 52 L300 224 L206 228 Z" c="#fff" />
+    <path d="M232 68 L262 67" />
+    <path d="M212 90 L286 87 M214 118 Q238 104 252 132 Q262 156 288 148" stroke={TEAL} strokeWidth="3" />
+    <circle cx="252" cy="132" r="9" fill={CORAL} />
+    <Block d="M216 188 L256 186 L257 206 L217 208 Z" c={SAND} />
+    <path d="M360 136 Q324 132 292 108" />
+    <circle cx="286" cy="103" r="11" strokeDasharray="3 5" />
+    <g stroke="none" fill={INK} fontFamily="var(--rd-serif)" fontSize="34"><text x="410" y="70">?</text></g>
+  </Quiz>
+);
+
+const Upcycle = ({ label }) => (
+  <Quiz label={label}>
+    <path d="M240 24 L240 250" strokeDasharray="5 8" />
+    <Block d="M30 62 L184 46 L196 106 L42 122 Z" c={SAND} />
+    <path d="M52 78 L168 66 M56 96 L132 88" />
+    <Block d="M40 186 L196 150 L202 166 L46 202 Z" c="#e9c58a" />
+    <Block d="M54 214 L204 200 L206 218 L56 232 Z" c="#e9c58a" />
+    <Block d="M292 44 L420 38 L426 120 L298 126 Z" c={CORAL} />
+    <path d="M292 64 L422 58 M324 64 Q358 96 392 60" />
+    <Block d="M278 176 L442 170 L448 190 L284 196 Z" c={TEAL} />
+    <path d="M292 196 L286 246 M428 190 L438 242 M292 224 L432 218" />
+    <path d="M214 128 L262 126 M250 114 L264 126 L252 140" stroke={CORAL} strokeWidth="3.5" />
+  </Quiz>
+);
+
+const Stones = ({ label }) => (
+  <Quiz label={label}>
+    <path d="M14 232 Q100 218 180 236 T340 232 T466 238" stroke={TEAL} />
+    <path d="M60 254 q14 -8 28 0 t28 0 M320 258 q14 -8 28 0 t28 0" stroke={TEAL} />
+    <Block d="M28 196 Q82 176 136 194 Q132 220 80 222 Q34 220 28 196 Z" c="#cfc4d1" />
+    <Block d="M178 160 Q236 140 292 158 Q286 186 232 188 Q184 186 178 160 Z" c="#cfc4d1" />
+    <Block d="M334 118 Q392 98 450 116 Q444 146 388 148 Q340 144 334 118 Z" c="#cfc4d1" />
+    <Block d="M54 124 L108 118 L112 176 L58 182 Z" c="#fff" />
+    <path d="M68 136 q10 -8 18 4 t14 2 M68 154 L100 151 M68 166 L90 164" />
+    <Block d="M204 88 L262 86 L264 138 L206 140 Z" c={SAND} />
+    <g stroke="none" fill={INK} fontFamily="var(--rd-sans)" fontSize="17" textAnchor="middle"><text x="234" y="120">48 h</text></g>
+    <Person x={392} y={30} c={CORAL} s={0.9} arm="up" />
+  </Quiz>
+);
+
+export const QUIZ_ART = {
+  canteen: Canteen,
+  qr: QrVsLocker,
+  cardboard: Cardboard,
+  tester: Tester,
+  upcycle: Upcycle,
+  stones: Stones,
+};

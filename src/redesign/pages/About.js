@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ABOUT_VALUES, PROCESS_STEPS, TRUST_PARTNERS, TEAM, initialsOf } from '../../utils/constants';
-import { Accent, Button, Media, PageHero, Reveal, SectionHead } from '../ui';
+import { Accent, Button, Media, PageHero, PartnerLogos, Reveal, SectionHead } from '../ui';
 
 export default function About() {
   const { hash } = useLocation();
@@ -83,9 +83,7 @@ export default function About() {
         <div className="rd-wrap">
           <Reveal>
             <SectionHead title={<>Institutions we work <Accent>alongside</Accent></>} />
-            <ul className="rd-partners rd-partners--left">
-              {TRUST_PARTNERS.map((t) => <li key={t}>{t}</li>)}
-            </ul>
+            <PartnerLogos names={TRUST_PARTNERS} align="left" />
             <div className="rd-actions"><Button to="/contact">Partner with us</Button></div>
           </Reveal>
         </div>

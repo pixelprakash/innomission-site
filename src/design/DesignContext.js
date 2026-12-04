@@ -2,11 +2,12 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 
 /* ═══════════════════════════════════════════════
    DESIGN VARIANT (A/B)
-   'current'  → the existing site
-   'redesign' → the new institutional design
+   'current'  → the original site
+   'redesign' → v1, the institutional redesign (live default)
+   'v2'       → v1's design system with the new page structure and copy
 
    Resolution order on load:
-   1. ?design=redesign | ?design=current   (shareable link, also persisted)
+   1. ?design=v1 | v2 | current              (shareable link, also persisted)
    2. localStorage
    3. DEFAULT_DESIGN  (the redesign is live for everyone)
 
@@ -15,15 +16,16 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
    link containing ?design=…  — e.g. yoursite.com/?design=current
    ═══════════════════════════════════════════════ */
 
-export const DESIGNS = { CURRENT: 'current', REDESIGN: 'redesign' };
+export const DESIGNS = { CURRENT: 'current', REDESIGN: 'redesign', V2: 'v2' };
 export const DEFAULT_DESIGN = DESIGNS.REDESIGN;
 const STORAGE_KEY = 'innomission:design';
 
-const isValid = (v) => v === DESIGNS.CURRENT || v === DESIGNS.REDESIGN;
+const isValid = (v) => Object.values(DESIGNS).includes(v);
+const fromParam = (v) => (v === 'v1' ? DESIGNS.REDESIGN : v);
 
 function readInitialDesign() {
   try {
-    const fromUrl = new URLSearchParams(window.location.search).get('design');
+    const fromUrl = fromParam(new URLSearchParams(window.location.search).get('design'));
     if (isValid(fromUrl)) return fromUrl;
   } catch (e) { /* ignore */ }
   try {
@@ -72,7 +74,7 @@ export function DesignProvider({ children }) {
       if (url.searchParams.has('design')) {
         // a shared ?design= link is remembered for the rest of the visit
         try { window.localStorage.setItem(STORAGE_KEY, design); } catch (e) { /* ignore */ }
-        url.searchParams.set('design', design);
+        url.searchParams.set('design', design === DESIGNS.REDESIGN ? 'v1' : design);
         window.history.replaceState(window.history.state, '', url);
       }
     } catch (e) { /* ignore */ }

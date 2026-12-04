@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks';
 import { MEDIA, MEDIA_POS, STOCK } from './media';
+import { PARTNER_LOGOS } from '../utils/constants';
 
 /* Two-tone headline accent (serif, coloured) */
 export const Accent = ({ children, tone = 'coral' }) => (
@@ -143,4 +144,22 @@ export const ReelEmbed = ({ code, index = 1 }) => (
       referrerPolicy="strict-origin-when-cross-origin"
     />
   </div>
+);
+
+/* Partner row: official logos where we have them, the name otherwise */
+export const PartnerLogos = ({ names, align = 'center', label }) => (
+  <ul className={`rd-logos rd-logos--${align}`} aria-label={label}>
+    {names.map((name) => {
+      const logo = PARTNER_LOGOS[name];
+      return (
+        <li key={name}>
+          {logo ? (
+            <img src={logo.src} alt={name} width={logo.width} height={logo.height} style={{ height: logo.display, width: 'auto' }} />
+          ) : (
+            <span>{name}</span>
+          )}
+        </li>
+      );
+    })}
+  </ul>
 );
