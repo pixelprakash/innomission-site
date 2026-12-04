@@ -185,7 +185,6 @@ html[data-design='v2'] body { background: #fff9f3; }
 .v2-strip *:focus-visible { outline-color: #fff; }
 
 /* ═════════ INSPIRE ═════════ */
-.v2-featured-video figcaption { margin-top: 12px; color: var(--rd-soft); font-size: 1rem; }
 .v2-series { border-top: 1px solid var(--rd-line); padding: 48px 0; }
 .v2-series__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-items: start; }
 .v2-series__row .rd-arrowlink { margin-top: 18px; padding: 6px 0; }
@@ -309,7 +308,6 @@ html[data-design='v2'] body { background: #fff9f3; }
   .v2-header__cta { display: inline-flex; }
   .v2-head { padding: 52px 0 56px; }
   .v2-head__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; }
-  .v2-head__grid--video { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .v2-head--statement { padding: 80px 0 72px; }
   .v2-lead { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: end; margin-bottom: 44px; }
 

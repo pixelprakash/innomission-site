@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { Accent, ArrowLink, ReelEmbed } from '../../redesign/ui';
 import { YOUTUBE_SERIES, INSTAGRAM_REELS, SOCIAL_LINKS } from '../../utils/constants';
 import { SERIES, VOICES_REELS, CONFERENCE_PLAYLIST, CONFERENCE_TALKS } from '../content';
-import { SERIES_ART } from '../art';
+import { SERIES_ART, DialogueSketch } from '../art';
 import { YouTubeIcon, LinkedInIcon, InstagramIcon } from '../SocialIcons';
 
 const TABS = [
   ['all', 'All Videos', 'All three series'],
   ['voices', 'Voices of Innovations', 'Interviews with innovators'],
-  ['future', 'Future Innovators', 'Students and young founders'],
   ['conference', 'Conference Talks', 'Dialogues from ServDes’25'],
+  ['future', 'Future Innovators', 'Students and young founders'],
 ];
 
 const Video = ({ url, title }) => (
@@ -27,15 +27,12 @@ export default function Inspire() {
   return (
     <main id="main-content">
       <section className="v2-head">
-        <div className="rd-wrap v2-head__grid v2-head__grid--video">
+        <div className="rd-wrap v2-head__grid">
           <div>
             <h1 className="rd-h1 rd-h1--page">Inspire: Videos, <Accent>Dialogues</Accent> &amp; Insights</h1>
             <p className="rd-lede rd-lede--lg">Conversations with global innovators, academic leaders, student builders, and design practitioners bridging theory and real-world practice.</p>
           </div>
-          <figure className="v2-featured-video">
-            <Video url={voices.embedUrl} title="Voices of Innovations — featured playlist" />
-            <figcaption>Voices of Innovations — featured</figcaption>
-          </figure>
+          <DialogueSketch />
         </div>
         <div className="rd-wrap">
           <div className="v2-channels" role="group" aria-label="Choose what to watch">
@@ -72,20 +69,6 @@ export default function Inspire() {
         </section>
       )}
 
-      {show('future') && (
-        <section className="v2-series" aria-labelledby="future-title">
-          <div className="rd-wrap">
-            <div className="v2-series__row">
-              <h2 id="future-title" className="rd-h2">{SERIES.future.name}</h2>
-              <p className="rd-body">{SERIES.future.text}</p>
-            </div>
-            <div className="rd-reels v2-reels">
-              {INSTAGRAM_REELS.map((code, i) => <ReelEmbed key={code} code={code} index={i + 1} />)}
-            </div>
-          </div>
-        </section>
-      )}
-
       {show('conference') && (
         <section className="v2-series" aria-labelledby="conf-title">
           <div className="rd-wrap">
@@ -106,6 +89,20 @@ export default function Inspire() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {show('future') && (
+        <section className="v2-series" aria-labelledby="future-title">
+          <div className="rd-wrap">
+            <div className="v2-series__row">
+              <h2 id="future-title" className="rd-h2">{SERIES.future.name}</h2>
+              <p className="rd-body">{SERIES.future.text}</p>
+            </div>
+            <div className="rd-reels v2-reels">
+              {INSTAGRAM_REELS.map((code, i) => <ReelEmbed key={code} code={code} index={i + 1} />)}
+            </div>
           </div>
         </section>
       )}

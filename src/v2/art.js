@@ -144,6 +144,43 @@ export const GlobeSketch = () => (
   </Sheet>
 );
 
+/* ── Inspire: a conversation being filmed ── */
+export const DialogueSketch = () => (
+  <Sheet label="A founder holding a prototype while being interviewed on camera, with a question and a bright idea in speech bubbles">
+    <path d="M18 266 L384 263" />
+    {/* camera on a tripod */}
+    <Block d="M28 150 L92 147 L94 190 L30 193 Z" c={TEAL} />
+    <Block d="M94 160 L116 150 L118 188 L95 179 Z" c="#fff" />
+    <circle cx="46" cy="136" r="13" fill={PAPER} />
+    <circle cx="76" cy="134" r="14" fill={PAPER} />
+    <circle cx="46" cy="136" r="3" />
+    <circle cx="76" cy="134" r="3" />
+    <circle cx="44" cy="163" r="5" fill={CORAL} />
+    <path d="M60 193 L36 264 M62 193 L88 264 M61 193 L62 252" />
+    {/* the question */}
+    <Block d="M104 40 Q146 26 188 40 Q202 68 186 96 L166 98 L170 124 L146 99 Q114 102 102 88 Q92 62 104 40 Z" c={SAND} />
+    <path d="M134 54 Q136 43 149 45 Q162 49 154 61 Q146 66 146 74" strokeWidth="3" />
+    <circle cx="146" cy="85" r="2.6" fill={INK} stroke="none" />
+    {/* the idea */}
+    <Block d="M222 24 Q278 8 322 28 Q338 62 318 94 L282 98 L268 128 L262 99 Q232 100 218 84 Q208 52 222 24 Z" c={TEAL} />
+    <path d="M270 36 Q290 38 289 56 Q288 64 281 71 L280 77 L261 77 L260 71 Q252 64 252 55 Q253 37 270 36 Z" fill={PAPER} />
+    <path d="M262 83 L279 83 M265 89 L276 89 M265 62 L270 70 L276 62" />
+    <path d="M240 38 L231 31 M237 58 L226 58 M301 37 L309 30 M304 57 L315 57" />
+    {/* interviewer, microphone out */}
+    <g strokeWidth="1.75"><Person x={162} y={148} c={CORAL} s={1.26} arm="point" /></g>
+    <path d="M205 177 L222 168" strokeWidth="3.5" />
+    <circle cx="229" cy="164" r="9" fill={INK} />
+    {/* founder, holding what they built */}
+    <g strokeWidth="1.75"><Person x={270} y={148} c={SAND} s={1.26} arm="hold" /></g>
+    <Block d="M252 200 L286 198 L288 224 L254 226 Z" c={CORAL} />
+    <path d="M252 200 L262 190 L296 188 L286 198 M296 188 L298 213 L288 224" />
+    {/* the episode, playing */}
+    <Block d="M316 160 L382 156 L385 204 L319 208 Z" c="#fff" />
+    <Block d="M342 170 L364 182 L343 194 Z" c={CORAL} />
+    <path d="M334 208 L328 264 M368 206 L376 263" />
+  </Sheet>
+);
+
 /* ── Challenge tracks ── */
 export const CityTrack = () => (
   <Sheet h={240} label="Drawing of modular housing, a water tank and trees">
