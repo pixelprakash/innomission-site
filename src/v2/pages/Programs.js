@@ -95,9 +95,9 @@ export default function Programs() {
               {MODULES.map((m) => (
                 <details key={m.name}>
                   <summary>{m.name}</summary>
-                  <div className={`v2-modules__body ${m.wide ? 'is-wide' : ''}`}>
+                  <div className="v2-modules__body">
                     <p>{m.text}</p>
-                    <img src={m.image} alt={m.alt} width={m.width || 900} height={m.height || 600} loading="lazy" />
+                    <img src={m.image} alt={m.alt} width={m.width || 900} height={m.height || 600} loading="lazy" style={{ objectPosition: m.position }} />
                   </div>
                 </details>
               ))}

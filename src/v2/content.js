@@ -137,7 +137,7 @@ export const MODULES = [
   { name: 'Faculty Development Programs (STEAM) / Design Pedagogy Training', text: 'Capability development for higher-education educators aligning curricula with applied experiential rubrics.',
     image: pexels('40259557/pexels-photo-40259557/free-photo-of-interactive-classroom-session-with-engaged-students.jpeg'), alt: 'A facilitator leading a training session for adults seated at desks' },
   { name: 'ABCD™ Visual Thinking Workshops', text: 'Structured spatial and visual modeling frameworks for cross-functional alignment.',
-    image: '/media/modules/abcd-sketchnote.webp', width: 1595, height: 1191, wide: true,
+    image: '/media/modules/abcd-sketchnote.webp', width: 1595, height: 1191, position: '50% 25%', // trims the spare paper, not the drawing
     alt: 'A hand-drawn visual notes spread: Harness the power of innovation through design thinking, covering biomimicry, emerging tech, new combinations, world café, and a dream, disrupt, discover and insight cycle' },
   { name: 'Lean Startup for Enterprises', text: 'Hypothesis-driven sprint validation for intrapreneurship units.',
     image: pexels('7581110/pexels-photo-7581110.jpeg'), alt: 'A team standing around a progress board covered in sticky notes' },

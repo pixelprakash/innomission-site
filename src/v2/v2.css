@@ -193,9 +193,6 @@ html[data-design='v2'] body { background: #fff9f3; }
 .v2-modules__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; padding: 4px 0 24px; }
 .v2-modules__body p { color: var(--rd-soft); max-width: 62ch; }
 .v2-modules__body img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--rd-radius-sm); background: var(--rd-bg2); }
-/* handwritten work is shown whole and full width, so it stays readable */
-.v2-modules__body.is-wide { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.v2-modules__body.is-wide img { aspect-ratio: auto; object-fit: contain; }
 
 .v2-spark { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; background: #fff; border: 1.5px solid var(--rd-ink); border-radius: var(--rd-radius); padding: 20px; box-shadow: 8px 8px 0 var(--rd-coral); margin-right: 8px; }
 .v2-spark > div { display: grid; gap: 12px; justify-items: start; }
