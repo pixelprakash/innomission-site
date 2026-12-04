@@ -173,7 +173,10 @@ html[data-design='v2'] body { background: #fff9f3; }
 .v2-follow { display: grid; gap: 18px; background: var(--rd-bg2); border-radius: var(--rd-radius); padding: 28px 22px; }
 .v2-follow h2 { font-size: 1.5rem; font-weight: 400; line-height: 1.25; max-width: 26ch; }
 .v2-follow ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 28px; }
-.v2-follow a { padding: 8px 0; }
+.v2-follow a { padding: 8px 0; min-height: 44px; }
+.v2-follow .rd-arrowlink > span { display: inline-flex; align-items: center; gap: 10px; }
+/* keep the brand marks as they are: the arrow's colour and hover nudge are not for them */
+.v2-follow .v2-social { flex: none; color: inherit; transform: none; }
 
 /* ═════════ COLLABORATE ═════════ */
 .v2-balance__stage { position: relative; aspect-ratio: 1 / 0.86; max-width: 460px; width: 100%; margin: 0 auto; }

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Accent, ArrowLink, ReelEmbed } from '../../redesign/ui';
 import { YOUTUBE_SERIES, INSTAGRAM_REELS, SOCIAL_LINKS } from '../../utils/constants';
 import { SERIES, VOICES_REELS } from '../content';
+import { YouTubeIcon, LinkedInIcon, InstagramIcon } from '../SocialIcons';
 
 const TABS = [
   ['all', 'All Videos'],
@@ -93,9 +94,9 @@ export default function Inspire() {
           <div className="v2-follow">
             <h2>New episodes and field stories published regularly.</h2>
             <ul>
-              <li><ArrowLink href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer">YouTube @inno_mission</ArrowLink></li>
-              <li><ArrowLink href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</ArrowLink></li>
-              <li><ArrowLink href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">Instagram @inno_mission</ArrowLink></li>
+              <li><ArrowLink href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer"><YouTubeIcon size={24} />YouTube @inno_mission</ArrowLink></li>
+              <li><ArrowLink href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon colour="#0a66c2" size={22} />LinkedIn InnoMission</ArrowLink></li>
+              <li><ArrowLink href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer"><InstagramIcon size={22} />Instagram @inno_mission</ArrowLink></li>
             </ul>
           </div>
         </div>
