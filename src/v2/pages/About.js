@@ -60,6 +60,7 @@ export default function About() {
                       {photo ? <img src={photo} alt={m.name} loading="lazy" /> : initialsOf(m.name)}
                     </div>
                     <h3>{m.name}</h3>
+                    {m.title && <p className="rd-person__title">{m.title}</p>}
                     {m.url && <LinkedInButton name={m.name} url={m.url} />}
                   </article>
                 </li>

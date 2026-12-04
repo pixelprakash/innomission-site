@@ -354,6 +354,9 @@ html[data-ab='on'] .rd-footer { padding-bottom: calc(88px + env(safe-area-inset-
 .rd-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .rd-person h4 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
 .rd-person .rd-btn { width: 100%; margin-top: auto; }
+/* a hairline ring, so photos with white backgrounds keep their circle */
+.rd-person .rd-avatar { box-shadow: 0 0 0 1px var(--rd-line); }
+.rd-person__title { margin-top: -8px; color: var(--rd-soft); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
 
 /* partner logos (v1 and v2) */
 .rd-logos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: center; justify-items: center; margin-top: 32px; }
@@ -393,6 +396,9 @@ html[data-ab='on'] .rd-footer { padding-bottom: calc(88px + env(safe-area-inset-
   .rd-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* a card left alone on the last row of the two-column board sits in the middle */
+@media (min-width: 601px) and (max-width: 860px) { .rd-team > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); } }
+
 @media (min-width: 861px) {
   .rd { --rd-head: 88px; --rd-radius: 28px; --rd-radius-sm: 16px; }
   .rd-logo img { height: 58px; }
@@ -415,6 +421,7 @@ html[data-ab='on'] .rd-footer { padding-bottom: calc(88px + env(safe-area-inset-
   .rd-reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); max-width: none; }
   .rd-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
   .rd-team { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .rd-team > li:last-child:nth-child(3n + 1) { grid-column: 2; }
 }
 
 @media (min-width: 1101px) {

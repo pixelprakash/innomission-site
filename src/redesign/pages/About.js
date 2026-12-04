@@ -66,6 +66,7 @@ export default function About() {
                     {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : initialsOf(m.name)}
                   </div>
                   <h4>{m.name}</h4>
+                  {m.title && <p className="rd-person__title">{m.title}</p>}
                   {m.url && (
                     <a className="rd-btn rd-btn--outline" href={m.url} target="_blank" rel="noopener noreferrer" aria-label={`Connect with ${m.name} (opens in a new tab)`}>
                       Connect

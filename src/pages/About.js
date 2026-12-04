@@ -216,6 +216,7 @@ const AboutPage = memo(() => (
                     {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : initialsOf(m.name)}
                   </div>
                   <h4 className="heading-sm" style={{ fontSize: 20 }}>{m.name}</h4>
+                  {m.title && <p style={{ marginTop: -8 }}>{m.title}</p>}
                   {m.url && (
                     <a
                       href={m.url}
